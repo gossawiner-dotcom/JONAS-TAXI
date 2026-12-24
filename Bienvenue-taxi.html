@@ -69,7 +69,7 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
   <div class="dots" id="dots"></div>
 </div>
 <div class="cta" onclick="commander()">COMMANDER MAINTENANT - <span>Prix fixe, pas de négociation</span></div>
-<div class="tabs"><button class="active" onclick="showTab('client',this)">Clients</button><button onclick="showTab('chauffeur',this)">Chauffeurs</button><button onclick="showTab('marchand',this)">Marchands</button></div>
+<div class="tabs"><button class="active" onclick="showTab('client',this)">Clients</button><button onclick="showTab('chauffeur',this)">Chauffeurs/Zems</button><button onclick="showTab('marchand',this)">Marchands</button></div>
 <div class="pad" id="tab-client">
   <h2 class="center">Pourquoi JONAS TAXI est meilleur qu'un taxi</h2>
   <div class="card"><div style="font-size:48px">📱</div><h3>Réservez vos trajets en ligne</h3><p>Plus besoin d'appeler ou d'héler un taxi. Vous commandez depuis votre téléphone.</p></div>
@@ -102,14 +102,14 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
   <h2>À vos côtés, où que vous vous trouviez</h2><div class="pays"><span>🇧🇯 Godomey</span><span>🇧🇯 Cotonou</span><span>🇧🇯 Calavi</span><span>🇧🇯 Ouidah</span><span>🇧🇯 Porto-Novo</span><span>🇧🇯 Bénin</span><span>🇹🇬 Togo - Bientôt</span><span>🇨🇮 Côte d'Ivoire - Bientôt</span><span>🇳🇬 Nigeria - Bientôt</span><span>🇬🇭 Ghana - Bientôt</span><span>🇸🇳 Sénégal - Bientôt</span><span>🇨🇲 Cameroun - Bientôt</span><span>🇬🇦 Gabon - Bientôt</span><span>🇲🇱 Mali - Bientôt</span><span>🇧🇫 Burkina Faso - Bientôt</span><span>🇳🇪 Niger - Bientôt</span></div>
 </div>
 <div class="pad hidden" id="tab-chauffeur">
-  <h2>Devenir Chauffeur / Champion JONAS TAXI</h2><p class="desc">Gagnez de l'argent avec votre moto, tricycle ou voiture.</p>
+  <h2>Devenir Chauffeur / Zem JONAS TAXI</h2><p class="desc">Gagnez de l'argent avec votre moto, tricycle ou voiture.</p>
   <input id="ch-nom" placeholder="Votre nom complet"><input id="ch-tel" placeholder="Votre WhatsApp ex: +229 96 00 00 00"><select id="ch-veh"><option>Je conduis : Zem</option><option>Je conduis : Tricycle</option><option>Je conduis : Taxi Voiture</option></select>
-  <button class="btn btn-turq" onclick="inscrireChauffeur()">S'inscrire comme Chauffeur</button>
+  <button class="btn btn-turq" onclick="inscrireChauffeur()">S'inscrire comme Chauffeur/Zem</button>
   <div class="card"><h3>Pourquoi conduire avec JONAS TAXI ?</h3><p>• Paiement rapide - Espèces ou MoMo<br>• Vous choisissez vos heures<br>• Bonus JonasWin<br>• Assistance 24/7</p></div>
 </div>
 <div class="pad hidden" id="tab-marchand">
   <h2>Devenir Marchand</h2><p class="desc">Restaurant, boutique, station de gaz ? Vendez sur JONAS TAXI.</p>
-  <input placeholder="Nom de votre boutique"><input placeholder="Votre WhatsApp"><button class="btn btn-turq" onclick="alert('Merci ! On va vous contacter.')">Devenir Marchand</button>
+  <input id="ma-nom" placeholder="Nom de votre boutique"><input id="ma-tel" placeholder="Votre WhatsApp"><button class="btn btn-turq" onclick="inscrireMarchand()">Devenir Marchand</button>
 </div>
 <div class="pad"><div class="card" style="background:#0B1D3A;color:#fff;text-align:center;border:none"><h3 style="color:#00E5C0">Téléchargez l'app JONAS TAXI</h3><p style="color:#fff;opacity:.85">Bientôt sur Google Play et App Store. Pour l'instant, le site web marche pareil.</p><button class="btn" style="background:#fff;color:#111" onclick="commander()">Google Play</button><button class="btn" style="background:#fff;color:#111" onclick="commander()">App Store</button><button class="btn btn-green" onclick="commander()">Commander sur WhatsApp</button></div></div>
 <div class="footer">
@@ -134,10 +134,18 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
 <div class="bottom-nav">
   <button class="active" onclick="showTab('client',this);window.scrollTo(0,0)"><span>🏠</span>Accueil</button>
   <button onclick="commander()"><span>🚖</span>Commander</button>
-  <button onclick="showTab('chauffeur',document.querySelectorAll('.tabs button')[1])"><span>🛵</span>Chauffeur</button>
+  <button onclick="showTab('chauffeur',document.querySelectorAll('.tabs button')[1])"><span>🛵</span>Chauffeur/Zem</button>
   <button onclick="alert('Mon profil JONAS TAXI - Bientôt : historique, points JonasWin')"><span>👤</span>Profil</button>
 </div>
 <script>
+const SUPABASE_URL="https://drzvbfahbpsohdecjati.supabase.co";
+const SUPABASE_KEY="sb_publishable_LgkMZm7Wvg_LiDK5ipExBw_HoObJbqC";
+async function supa(table, methode="GET", data=null, id=null){
+let url=SUPABASE_URL+"/rest/v1/"+table; if(id) url+="?id=eq."+id;
+let opt={method:methode,headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"}};
+if(data) opt.body=JSON.stringify(data);
+let r=await fetch(url,opt); return await r.json();
+}
 let current=0;const slides=document.querySelectorAll('.slide');const dotsBox=document.getElementById('dots');
 slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsBox.appendChild(d);});
 function goSlide(n){slides[current].classList.remove('active');document.querySelectorAll('.dot')[current].classList.remove('active');current=n;slides[current].classList.add('active');document.querySelectorAll('.dot')[current].classList.add('active');}
@@ -149,8 +157,20 @@ function showTab(n,btn){document.querySelectorAll('.tabs button').forEach(b=>b.c
 function choisir(t){document.getElementById('type').value=t==='Zem'?'500':t==='Tricycle'?'1000':'2000';calculer();window.scrollTo({top:800,behavior:'smooth'});}
 function calculer(){const base=parseInt(document.getElementById('type').value);const d=document.getElementById('depart').value;const a=document.getElementById('arrivee').value;let prix=base+(d===a?0:1000);if((d==='Godomey'&&a==='Cotonou Centre')||(d==='Cotonou Centre'&&a==='Godomey'))prix=base+1500;document.getElementById('prix').innerText=prix+' FCFA';}
 document.getElementById('depart').addEventListener('change',calculer);document.getElementById('arrivee').addEventListener('change',calculer);document.getElementById('type').addEventListener('change',calculer);
-function commander(){const d=document.getElementById('depart').value;const a=document.getElementById('arrivee').value;const t=document.getElementById('type').options[document.getElementById('type').selectedIndex].text;const p=document.getElementById('prix').innerText;const msg=`Bonjour JONAS TAXI, je veux une course.%0ADe: ${d}%0AA: ${a}%0AVehicule: ${t}%0APrix: ${p}`;window.open(`https://wa.me/22900000000?text=${msg}`,'_blank');}
-function inscrireChauffeur(){const nom=document.getElementById('ch-nom').value;const tel=document.getElementById('ch-tel').value;const veh=document.getElementById('ch-veh').value;const msg=`Bonjour JONAS TAXI, je veux devenir chauffeur.%0ANom: ${nom}%0ATel: ${tel}%0A${veh}`;window.open(`https://wa.me/22900000000?text=${msg}`,'_blank');}
+async function commander(){
+const d=document.getElementById('depart').value;const a=document.getElementById('arrivee').value;const t=document.getElementById('type').options[document.getElementById('type').selectedIndex].text;const p=document.getElementById('prix').innerText;let prixNum=parseInt(document.getElementById('type').value)+ (d===a?0:1000);
+try{ await supa("courses","POST",{client:"Client - "+d+" → "+a, depart:d, arrivee:a, vehicule:t, prix:prixNum, statut:"En attente"}); await supa("clients","POST",{nom:"Client - "+d+" → "+a, depart:d, arrivee:a, vehicule:t, prix:prixNum, statut:"En attente"}); }catch(e){ console.log(e); }
+const msg=`Bonjour JONAS TAXI, je veux une course.%0ADe: ${d}%0AA: ${a}%0AVehicule: ${t}%0APrix: ${p}`;window.open(`https://wa.me/22900000000?text=${msg}`,'_blank');
+}
+async function inscrireChauffeur(){
+const nom=document.getElementById('ch-nom').value||'Chauffeur';const tel=document.getElementById('ch-tel').value||'';const veh=document.getElementById('ch-veh').value;
+try{ await supa("chauffeurs","POST",{nom:nom, telephone:tel, vehicule:veh, statut:"En attente"}); alert("Inscription enregistrée ! En attente dans JONAS TAXI."); }catch(e){ alert("Erreur, réessaie."); }
+const msg=`Bonjour JONAS TAXI, je veux devenir chauffeur.%0ANom: ${nom}%0ATel: ${tel}%0A${veh}`;window.open(`https://wa.me/22900000000?text=${msg}`,'_blank');
+}
+async function inscrireMarchand(){
+const nom=document.getElementById('ma-nom').value||'Marchand';const tel=document.getElementById('ma-tel').value||'';
+try{ await supa("marchands","POST",{nom:nom, telephone:tel, statut:"En attente"}); alert("Merci ! En attente dans JONAS TAXI."); }catch(e){ alert("Erreur, réessaie."); }
+}
 calculer();
 </script>
 </body>
