@@ -8,15 +8,15 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#F8FAFC;color:#0B1D3A;padding-bottom:80px;overflow-x:hidden}
-header{background:rgba(11,29,58,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;z-index:30}
+header{background:rgba(11,29,58,.95);backdrop-filter:blur(10px);display:flex;justify-content:center;align-items:center;padding:14px 16px;position:sticky;top:0;z-index:30}
 .logo{font-size:27px;font-weight:900;letter-spacing:-.5px;color:#fff}.logo span{background:linear-gradient(135deg,#00C2A8,#00E5C0);color:#0B1D3A;padding:2px 9px;border-radius:8px}
 .btn-top{background:#00C2A8;color:#0B1D3A;border:none;padding:10px 18px;border-radius:25px;font-weight:900}
-.menu{font-size:26px;color:#fff;cursor:pointer;padding:5px 10px}
+.menu{font-size:26px;color:#fff;cursor:pointer;padding:5px 10px;position:absolute;right:16px;top:50%;transform:translateY(-50%)}
 .side-menu{display:none;position:fixed;top:0;right:0;width:340px;max-width:95%;height:100%;background:#fff;z-index:100;box-shadow:-5px 0 25px rgba(0,0,0,.3);padding:20px 10px;text-align:left}
 .side-menu.show{display:block}
 .side-menu .close{font-size:26px;cursor:pointer;text-align:right;color:#0B1D3A;padding-right:10px}
-.side-menu h3{color:#0B1D3A;margin:15px 0 10px;font-size:20px;text-align:left;padding-left:12px}
-.side-menu .logo{text-align:left;padding-left:12px;color:#0B1D3A}
+.side-menu h3{color:#0B1D3A;margin:15px 0 10px;font-size:20px;text-align:center;padding-left:0}
+.side-menu .logo{text-align:center;padding-left:0;color:#0B1D3A}
 .side-menu a{display:block;padding:18px 12px;color:#0B1D3A;text-decoration:none;font-weight:800;font-size:17px;border-bottom:1px solid #E2E8F0;white-space:nowrap;text-align:left}
 .side-menu a span{color:#00C2A8;margin-right:8px}
 .side-menu a.btn-app{background:none!important;color:#0B1D3A;border:none;border-bottom:1px solid #E2E8F0;border-radius:0;padding:22px 12px;font-size:24px;font-weight:900;text-align:left;margin-top:0;box-shadow:none;white-space:nowrap}
@@ -64,7 +64,7 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
 </style>
 </head>
 <body>
-<header><div class="logo">JONAS<span>TAXI</span></div><button class="btn-top" onclick="commander()">Télécharger</button><div class="menu" onclick="ouvrirMenu()">☰</div></header>
+<header><div class="logo">JONAS<span>TAXI</span></div><div class="menu" onclick="ouvrirMenu()">☰</div></header>
 <div class="overlay" id="overlay" onclick="fermerMenu()"></div>
 <div class="side-menu" id="sideMenu">
 <div class="close" onclick="fermerMenu()">✕</div>
