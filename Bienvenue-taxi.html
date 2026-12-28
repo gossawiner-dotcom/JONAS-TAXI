@@ -160,8 +160,6 @@ function viderFormulaire(){let f=document.getElementById('form-profil');if(f)f.r
 function majHeaderAvatar(){
   let logged=isLogged();let wrap=document.getElementById('header-avatar');let spacer=document.getElementById('header-spacer');
   if(!wrap) return;
-  // CONNECTÉ -> photo en haut à gauche visible
-  // HORS COMPTE -> pas de photo, on garde l'espace vide
   if(!logged){wrap.classList.add('hidden');if(spacer)spacer.classList.remove('hidden');return;}
   wrap.classList.remove('hidden');if(spacer)spacer.classList.add('hidden');
   let u=getUser();let ph=u?u.photo_url:null;
@@ -176,6 +174,9 @@ function ouvrirDecouvrir(){if(!isLogged()){toast('Connecte-toi d’abord pour d�
 function changerPhoto(e){let f=e.target.files[0];if(!f)return;selectedPhotoFile=f;let r=new FileReader();r.onload=function(ev){previewPhoto=ev.target.result;let img=document.getElementById('avatar-img');let ic=document.getElementById('avatar-icon');if(img){img.src=previewPhoto;img.style.display='block';}if(ic)ic.style.display='none';let u=getUser();if(u&&u.email){uploadPhotoToStorage(f,u.email).then(function(url){if(!url)return;u.photo_url=url;let s=getSession();s.user=u;setSession(s);if(u.id)supa("profils","PATCH",{photo_url:url},"?id=eq."+u.id);else supa("profils","PATCH",{photo_url:url},"?email=eq."+encodeURIComponent(u.email));majCompteUI();toast('Photo mise à jour dans Supabase !');});}};r.readAsDataURL(f);}
 function majCompteUI(){
   let logged=isLogged();let u=getUser();
+  // BONNE REGLE, PAS INVERSE :
+  // CONNECTÉ -> En bas : seuls Menu + Découvrir, Profil du bas CACHÉ. En haut : photo profil visible.
+  // PAS CONNECTÉ -> En bas : seul Profil du bas, Menu + Découvrir CACHÉS. En haut : pas de photo.
   let nav=document.getElementById('bottomNav');
   let bM=document.getElementById('btnMenu');
   let bD=document.getElementById('btnDecouvrir');
