@@ -165,9 +165,6 @@ function ouvrirDecouvrir(){if(!isLogged()){toast('Connecte-toi d’abord pour d�
 function changerPhoto(e){let f=e.target.files[0];if(!f)return;selectedPhotoFile=f;let r=new FileReader();r.onload=function(ev){previewPhoto=ev.target.result;let img=document.getElementById('avatar-img');let ic=document.getElementById('avatar-icon');if(img){img.src=previewPhoto;img.style.display='block';}if(ic)ic.style.display='none';let u=getUser();if(u&&u.email){uploadPhotoToStorage(f,u.email).then(function(url){if(!url)return;u.photo_url=url;let s=getSession();s.user=u;setSession(s);if(u.id)supa("profils","PATCH",{photo_url:url},"?id=eq."+u.id);else supa("profils","PATCH",{photo_url:url},"?email=eq."+encodeURIComponent(u.email));majCompteUI();toast('Photo mise à jour dans Supabase !');});}};r.readAsDataURL(f);}
 function majCompteUI(){
   let logged=isLogged();let u=getUser();
-  // REGLE BARRE DU BAS :
-  // Hors compte -> seul Profil au milieu
-  // Connecté -> seuls Menu + Découvrir, bien centrés équitablement
   let nav=document.getElementById('bottomNav');
   let bM=document.getElementById('btnMenu');
   let bD=document.getElementById('btnDecouvrir');
