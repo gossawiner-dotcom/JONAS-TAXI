@@ -71,6 +71,10 @@ input,select{width:100%;padding:15px;border:1.5px solid #E2E8F0;border-radius:14
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:#0B1D3A;color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;font-size:15px;z-index:200;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.ok{background:#009B4D}.toast.err{background:#DC2626}
 .mdp-links{display:flex;flex-direction:column;gap:8px;margin-top:10px}.mdp-links button{border:none;background:#F1F5F9;padding:12px;border-radius:14px;font-weight:800;font-size:14px;color:#0B1D3A;cursor:pointer}
+.details-btn{width:100%;padding:15px;border:none;border-radius:16px;background:#0B1D3A;color:#fff;font-weight:900;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px}
+.details-box{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;margin-bottom:14px}
+.details-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #F1F5F9;font-size:15px}
+.details-row:last-child{border-bottom:none}.details-row b{color:#0B1D3A;text-align:right}
 </style>
 </head>
 <body>
@@ -90,20 +94,36 @@ input,select{width:100%;padding:15px;border:1.5px solid #E2E8F0;border-radius:14
 <div class="pad hidden" id="tab-chauffeur"><h2>Devenir Chauffeur / Zem JONAS TAXI</h2><p class="desc">Rejoins les Champions JONAS TAXI. Gagne de l'argent avec ta moto, ton tricycle ou ta voiture.</p><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80" style="width:100%;height:210px;object-fit:cover;border-radius:16px;margin:14px 0"><h2>Inscris-toi maintenant</h2><input id="ch-nom" placeholder="Votre nom complet"><input id="ch-tel" placeholder="Votre WhatsApp ex +229 96 00 00 00"><select id="ch-veh"><option>Je conduis - Zem</option><option>Je conduis - Tricycle</option><option>Je conduis - Taxi Voiture</option></select><button class="btn btn-turq" onclick="inscrireChauffeur()">S'inscrire comme Chauffeur/Zem</button></div>
 <div class="pad hidden" id="tab-marchand"><h2>Devenir Marchand JONAS TAXI</h2><p class="desc">Restaurant, boutique, pharmacie, station de gaz ? Vendez plus avec JONAS TAXI.</p><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80" style="width:100%;height:210px;object-fit:cover;border-radius:16px;margin:14px 0"><h2>Devenir Marchand</h2><input id="ma-nom" placeholder="Nom de votre boutique"><input id="ma-tel" placeholder="Votre WhatsApp"><input id="ma-type" placeholder="Type - Restaurant / Boutique / Gaz / Pharmacie"><button class="btn btn-turq" onclick="inscrireMarchand()">Devenir Marchand</button></div>
 <div class="pad hidden" id="tab-gestionnaire"><h2>Espace Gestionnaires JONAS TAXI</h2><p class="desc">Gérez JONAS TAXI comme un chef d'entreprise. Le Gestionnaire, c'est le patron de la plateforme à Godomey.</p><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80" style="width:100%;height:210px;object-fit:cover;border-radius:16px;margin:14px 0"><h2>Demander un accès Gestionnaire</h2><input id="ge-nom" placeholder="Votre nom complet"><input id="ge-tel" placeholder="Votre WhatsApp"><select id="ge-role"><option>Gestionnaire - Support Clients</option><option>Gestionnaire - Flotte / Chauffeurs</option><option>Gestionnaire - Marchands</option><option>Gestionnaire - Général</option></select><button class="btn btn-turq" onclick="inscrireGestionnaire()">Demander un accès Gestionnaire</button></div>
-<div class="pad hidden" id="tab-profil" style="padding-top:20px"><form id="form-profil" autocomplete="off"><div id="bloc-unique"><div id="bloc-photo-nom"><div class="avatar-wrap"><label for="pr-photo"><div class="avatar" id="avatar-box"><span id="avatar-icon">👤</span><img id="avatar-img" src="" style="display:none"></div></label><input type="file" id="pr-photo" accept="image/*" style="display:none" onchange="changerPhoto(event)"></div><div class="nom-affiche hidden" id="nom-affiche"></div><input id="pr-nom" placeholder="Nom et prénoms - Ex Jonas AHOUANSOU"></div><div id="champs-details"><input type="date" id="pr-naissance"><input id="pr-lieu" placeholder="Lieu de naissance - Ex Cotonou"><select id="pr-nationalite"><option>Béninoise</option><option>Togolaise</option><option>Ivoirienne</option><option>Nigériane</option><option>Ghanéenne</option><option>Sénégalaise</option><option>Camerounaise</option><option>Autre</option></select><select id="pr-type"><option>Client</option><option>Chauffeur</option><option>Zem</option><option>Gestionnaire</option><option>Partenaires</option><option>Autres</option></select><input id="pr-tel" placeholder="WhatsApp ex +229 96 00 00 00"></div><div id="champs-login"><input type="email" id="pr-email" placeholder="Email - Ex jonas@gmail.com"><div class="pass-wrap"><input type="password" id="pr-pass" placeholder="Mot de passe - 8 caractères min, 1 Majuscule + 1 chiffre" autocomplete="new-password"><button type="button" class="eye-btn" id="eye-btn" onclick="togglePass('pr-pass','eye-btn')">👁️</button></div><p style="font-size:12px;color:#64748B;margin:2px 0 6px">Ex : Jonas2026!Godomey - Ne mets jamais 123456 ou jonas123</p></div><button type="button" class="btn" id="btn-unique" style="background:#00C2A8;color:#0B1D3A" onclick="actionCompte()">📝 S'INSCRIRE</button></div></form><div class="auth-links" id="auth-links"><button id="link-inscrire" class="active" onclick="setMode('inscrire')">S'inscrire</button><span>|</span><button id="link-existe" onclick="setMode('existe')">Compte existe</button></div><div class="mdp-links"><button id="btn-changer-mdp" class="hidden" onclick="changerMotDePasse()">🔒 Changer mon mot de passe</button><button onclick="motDePasseOublie()">🔑 Mot de passe oublié ?</button></div><h3 class="gz-title">Mon historique</h3><div class="item"><div class="icon">🛵</div><div><h3>Godomey → Cotonou - Zem</h3><p>Hier • 1 500 FCFA • Terminée ⭐⭐⭐⭐⭐</p></div></div><h3 class="gz-title">Mes adresses favorites</h3><div class="card"><h3>🏠 Maison</h3><p>Godomey, face au Marché</p></div><div class="card"><h3>💼 Travail</h3><p>Cotonou Centre</p></div><button class="btn" style="background:#E2E8F0" onclick="commander()">Contacter Support sur WhatsApp</button></div>
+
+<div class="pad hidden" id="tab-profil" style="padding-top:20px">
+<form id="form-profil" autocomplete="off"><div id="bloc-unique"><div id="bloc-photo-nom"><div class="avatar-wrap"><label for="pr-photo"><div class="avatar" id="avatar-box"><span id="avatar-icon">👤</span><img id="avatar-img" src="" style="display:none"></div></label><input type="file" id="pr-photo" accept="image/*" style="display:none" onchange="changerPhoto(event)"></div><div class="nom-affiche hidden" id="nom-affiche"></div><input id="pr-nom" placeholder="Nom et prénoms - Ex Jonas AHOUANSOU"></div><div id="champs-details"><input type="date" id="pr-naissance"><input id="pr-lieu" placeholder="Lieu de naissance - Ex Cotonou"><select id="pr-nationalite"><option>Béninoise</option><option>Togolaise</option><option>Ivoirienne</option><option>Nigériane</option><option>Ghanéenne</option><option>Sénégalaise</option><option>Camerounaise</option><option>Autre</option></select><select id="pr-type"><option>Client</option><option>Chauffeur</option><option>Zem</option><option>Gestionnaire</option><option>Partenaires</option><option>Autres</option></select><input id="pr-tel" placeholder="WhatsApp ex +229 96 00 00 00"></div><div id="champs-login"><input type="email" id="pr-email" placeholder="Email - Ex jonas@gmail.com"><div class="pass-wrap"><input type="password" id="pr-pass" placeholder="Mot de passe - 8 caractères min, 1 Majuscule + 1 chiffre" autocomplete="new-password"><button type="button" class="eye-btn" id="eye-btn" onclick="togglePass('pr-pass','eye-btn')">👁️</button></div><p style="font-size:12px;color:#64748B;margin:2px 0 6px">Ex : Jonas2026!Godomey - Ne mets jamais 123456 ou jonas123</p></div>
+<!-- SE DÉCONNECTER : JAMAIS CACHÉ, TOUJOURS VISIBLE QUAND CONNECTÉ, HORS DU BLOC DÉTAILS -->
+<button type="button" class="btn" id="btn-unique" style="background:#00C2A8;color:#0B1D3A" onclick="actionCompte()">📝 S'INSCRIRE</button>
+</div></form>
+<div class="auth-links" id="auth-links"><button id="link-inscrire" class="active" onclick="setMode('inscrire')">S'inscrire</button><span>|</span><button id="link-existe" onclick="setMode('existe')">Compte existe</button></div>
+
+<!-- BOUTON DÉTAILS DU PROFIL - SOUS SE DÉCONNECTER -->
+<div id="bloc-details-btn" class="hidden"><button class="details-btn" onclick="toggleDetails()"><span>👤 Détails du profil</span><span id="details-fleche">▼</span></button></div>
+
+<!-- TOUT LE RESTE EST CACHÉ ICI, DANS DÉTAILS - SAUF SE DÉCONNECTER QUI EST DEHORS -->
+<div id="bloc-details-cache" class="hidden">
+<div class="details-box" id="details-infos"><div class="details-row"><span>Nom et prénoms</span><b id="d-nom">-</b></div><div class="details-row"><span>Date de naissance</span><b id="d-naissance">-</b></div><div class="details-row"><span>Lieu de naissance</span><b id="d-lieu">-</b></div><div class="details-row"><span>Nationalité</span><b id="d-nationalite">-</b></div><div class="details-row"><span>Type de compte</span><b id="d-type">-</b></div><div class="details-row"><span>WhatsApp</span><b id="d-tel">-</b></div><div class="details-row"><span>Email</span><b id="d-email">-</b></div></div>
+<div class="mdp-links"><button id="btn-changer-mdp" class="hidden" onclick="changerMotDePasse()">🔒 Changer mon mot de passe</button><button onclick="motDePasseOublie()">🔑 Mot de passe oublié ?</button></div>
+<h3 class="gz-title">Mon historique</h3><div class="item"><div class="icon">🛵</div><div><h3>Godomey → Cotonou - Zem</h3><p>Hier • 1 500 FCFA • Terminée ⭐⭐⭐⭐⭐</p></div></div>
+<h3 class="gz-title">Mes adresses favorites</h3><div class="card"><h3>🏠 Maison</h3><p>Godomey, face au Marché</p></div><div class="card"><h3>💼 Travail</h3><p>Cotonou Centre</p></div>
+<button class="btn" style="background:#E2E8F0" onclick="commander()">Contacter Support sur WhatsApp</button>
+</div>
+</div>
+
 <div class="pad hidden" id="tab-decouvrir"><h2>✨ Découvrir JONAS TAXI</h2><p class="desc">Photos, vidéos, moments vrais de Godomey, Cotonou, Calavi. C'est le Bénin qui bouge avec JONAS TAXI.</p><img src="https://images.unsplash.com/photo-1502920514313-52581002a659?w=900&q=80" style="width:100%;height:220px;object-fit:cover;border-radius:16px;margin:14px 0"><h3 class="gz-title">📸 Photos</h3><div class="gal"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80"><img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&q=80"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80"><img src="https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?w=600&q=80"></div><button class="btn btn-turq" onclick="commander()">Commander maintenant</button></div>
 <div class="pad"><div class="card" style="background:#0B1D3A;color:#fff;text-align:center;border:none"><h3 style="color:#00E5C0">Téléchargez l'app JONAS TAXI</h3><p style="color:#fff;opacity:.85">Bientôt sur Google Play et App Store. Pour l'instant, le site web marche pareil.</p><button class="btn" style="background:#fff;color:#111" onclick="window.open('https://play.google.com/store/search?q=JONAS%20TAXI&c=apps','_blank')">Play Store</button></div></div>
 <div class="footer"><div class="logo">JONAS<span>TAXI</span></div><p><b>JONAS TAXI est la super application n°1 au Bénin</b> qui fournit des services de transport, de livraison et financiers à la demande dans une seule application.<br><br>Notre mission est de faire sourire le Bénin. 😊</p><h3>Adresse</h3><p>Direction Générale JONAS TAXI, Godomey<br>(Face au Marché de Godomey), Cotonou, Bénin</p><h3>Nous contacter</h3><p>E-mail - support@jonas-taxi.com</p><hr><h3>Suivez nous</h3><div class="soc"><a href="https://instagram.com/jonastaxi.benin" target="_blank">📸</a><a href="https://youtube.com/@jonastaxi" target="_blank">▶️</a></div></div>
 <div class="copy"><b>© Copyright JONAS TAXI 2026</b><br><br><a href="#">Politique de confidentialité</a><a href="#">Conditions Générales d'Utilisation</a></div>
-
-<!-- RÈGLE OBLIGATOIRE : SI HAUT EXISTE, BAS DISPARAÎT ET VICE VERSA -->
-<!-- Menu + Découvrir supprimés définitivement, il ne reste que Profil -->
 <div class="bottom-nav" id="bottomNav"><button id="btnProfil" onclick="showTab('profil',this)"><span>👤</span>Profil</button></div>
-
 <script>
 const SUPABASE_URL="https://drzvbfahbpsohdecjati.supabase.co";
 const SUPABASE_KEY="sb_publishable_LgkMZm7Wvg_LiDK5ipExBw_HoObJbqC";
-let authMode='inscrire';let toastTimer=null;let selectedPhotoFile=null;let previewPhoto=null;
+let authMode='inscrire';let toastTimer=null;let selectedPhotoFile=null;let previewPhoto=null;let detailsOuvert=false;
 function toast(msg,ok=true){let t=document.getElementById('toast');t.innerText=msg;t.className='toast show '+(ok?'ok':'err');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className='toast';},3000);}
 async function supa(t,m="GET",d=null,query=""){let u=SUPABASE_URL+"/rest/v1/"+t+query;let o={method:m,headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"}};if(d)o.body=JSON.stringify(d);let r=await fetch(u,o);return await r.json();}
 function getSession(){try{return JSON.parse(localStorage.getItem('jonas_session')||'null');}catch(e){return null;}}
@@ -117,33 +137,9 @@ async function changerMotDePasse(){let s=getSession();if(!s||!s.token){toast('Co
 async function motDePasseOublie(){let email=document.getElementById('pr-email').value.trim()||prompt('Ton Email :');if(!email)return;await fetch(SUPABASE_URL+"/auth/v1/recover",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:email})});toast('Si ce compte existe, Supabase t’a envoyé un lien par Email. Vérifie ta boîte mail.');}
 async function uploadPhotoToStorage(file,email){if(!file)return null;let ext=file.name.split('.').pop().toLowerCase();if(!['jpg','jpeg','png','webp'].includes(ext))ext='jpg';let fileName=email.toLowerCase().replace(/[^a-z0-9]/g,'_')+"_"+Date.now()+"."+ext;let r=await fetch(SUPABASE_URL+"/storage/v1/object/avatars/"+fileName,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":file.type||"image/jpeg"},body:file});if(!r.ok)return null;return SUPABASE_URL+"/storage/v1/object/public/avatars/"+fileName;}
 function togglePass(id,eyeId){let p=document.getElementById(id);let e=document.getElementById(eyeId);if(p.type==='password'){p.type='text';e.innerText='🙈';}else{p.type='password';e.innerText='👁️';}}
+function toggleDetails(){detailsOuvert=!detailsOuvert;let box=document.getElementById('bloc-details-cache');let fl=document.getElementById('details-fleche');if(box)box.classList.toggle('hidden',!detailsOuvert);if(fl)fl.innerText=detailsOuvert?'▲':'▼';}
 function viderFormulaire(){let f=document.getElementById('form-profil');if(f)f.reset();['pr-nom','pr-naissance','pr-lieu','pr-tel','pr-email','pr-pass'].forEach(id=>{let el=document.getElementById(id);if(el)el.value='';});let nat=document.getElementById('pr-nationalite');if(nat)nat.value='Béninoise';let typ=document.getElementById('pr-type');if(typ)typ.value='Client';let photo=document.getElementById('pr-photo');if(photo)photo.value='';selectedPhotoFile=null;previewPhoto=null;let img=document.getElementById('avatar-img');if(img){img.src='';img.style.display='none';}let ic=document.getElementById('avatar-icon');if(ic)ic.style.display='block';let nomA=document.getElementById('nom-affiche');if(nomA){nomA.innerText='';nomA.classList.add('hidden');}}
-function majHeaderAvatar(){
-  // RÈGLE OBLIGATOIRE : SI HAUT EXISTE, BAS DISPARAÎT ET VICE VERSA
-  let logged=isLogged();
-  let wrap=document.getElementById('header-avatar');
-  let spacer=document.getElementById('header-spacer');
-  let nav=document.getElementById('bottomNav');
-  let bP=document.getElementById('btnProfil');
-  if(logged){
-    // HAUT EXISTE : photo en haut à gauche visible
-    if(wrap)wrap.classList.remove('hidden');
-    if(spacer)spacer.classList.add('hidden');
-    // BAS DISPARAÎT : on cache toute la barre du bas + Profil
-    if(nav)nav.classList.add('hidden');
-    if(bP)bP.classList.add('hidden');
-  } else {
-    // HAUT N'EXISTE PAS : pas de photo en haut
-    if(wrap)wrap.classList.add('hidden');
-    if(spacer)spacer.classList.remove('hidden');
-    // BAS APPARAÎT : Profil centré en bas
-    if(nav)nav.classList.remove('hidden');
-    if(bP)bP.classList.remove('hidden');
-  }
-  let u=getUser();let ph=u?u.photo_url:null;let img=document.getElementById('header-avatar-img');let ic=document.getElementById('header-avatar-icon');
-  if(logged&&ph&&img){img.src=ph;img.style.display='block';if(ic)ic.style.display='none';}
-  else{if(img){img.src='';img.style.display='none';}if(ic)ic.style.display='block';}
-}
+function majHeaderAvatar(){let logged=isLogged();let wrap=document.getElementById('header-avatar');let spacer=document.getElementById('header-spacer');let nav=document.getElementById('bottomNav');let bP=document.getElementById('btnProfil');if(logged){if(wrap)wrap.classList.remove('hidden');if(spacer)spacer.classList.add('hidden');if(nav)nav.classList.add('hidden');if(bP)bP.classList.add('hidden');}else{if(wrap)wrap.classList.add('hidden');if(spacer)spacer.classList.remove('hidden');if(nav)nav.classList.remove('hidden');if(bP)bP.classList.remove('hidden');}let u=getUser();let ph=u?u.photo_url:null;let img=document.getElementById('header-avatar-img');let ic=document.getElementById('header-avatar-icon');if(logged&&ph&&img){img.src=ph;img.style.display='block';if(ic)ic.style.display='none';}else{if(img){img.src='';img.style.display='none';}if(ic)ic.style.display='block';}}
 function setMode(m){authMode=m;document.getElementById('link-inscrire').classList.toggle('active',m==='inscrire');document.getElementById('link-existe').classList.toggle('active',m==='existe');if(m==='inscrire'&&!isLogged()){viderFormulaire();}if(m==='existe'&&!isLogged()){let e=document.getElementById('pr-email');let p=document.getElementById('pr-pass');if(e)e.value='';if(p)p.value='';}majCompteUI();}
 function ouvrirMenu(){document.getElementById("sideMenu").classList.add("show");document.getElementById("overlay").classList.add("show")}
 function fermerMenu(){document.getElementById("sideMenu").classList.remove("show");document.getElementById("overlay").classList.remove("show")}
@@ -154,6 +150,12 @@ function majCompteUI(){
   document.getElementById('champs-details').classList.toggle('hidden',!(authMode==='inscrire'&&!logged));
   document.getElementById('champs-login').classList.toggle('hidden',logged);
   document.getElementById('auth-links').style.display=logged?'none':'flex';
+  // SE DÉCONNECTER : JAMAIS CACHÉ. Il est hors du bloc Détails, toujours visible quand connecté.
+  let btnUnique=document.getElementById('btn-unique');
+  if(btnUnique){btnUnique.classList.remove('hidden');btnUnique.style.display='block';}
+  let btnD=document.getElementById('bloc-details-btn');let cache=document.getElementById('bloc-details-cache');
+  if(logged){if(btnD)btnD.classList.remove('hidden');if(cache)cache.classList.toggle('hidden',!detailsOuvert);}
+  else{if(btnD)btnD.classList.add('hidden');if(cache)cache.classList.add('hidden');detailsOuvert=false;let fl=document.getElementById('details-fleche');if(fl)fl.innerText='▼';}
   let btnChanger=document.getElementById('btn-changer-mdp');if(btnChanger)btnChanger.classList.toggle('hidden',!logged);
   let btn=document.getElementById('btn-unique');
   if(logged){btn.innerText='🚪 SE DÉCONNECTER';btn.style.background='#FEE2E2';btn.style.color='#991B1B';}
@@ -163,7 +165,10 @@ function majCompteUI(){
   let ph=logged&&u?u.photo_url:(authMode==='inscrire'?previewPhoto:null);
   if(ph){let img=document.getElementById('avatar-img');let ic=document.getElementById('avatar-icon');if(img){img.src=ph;img.style.display='block';}if(ic)ic.style.display='none';}
   let nomEl=document.getElementById('nom-affiche');let inputNom=document.getElementById('pr-nom');
-  if(logged&&u){if(nomEl){nomEl.innerText=u.nom_prenoms||'';nomEl.classList.remove('hidden');}if(inputNom){inputNom.value=u.nom_prenoms||'';inputNom.classList.add('hidden');}if(document.getElementById('pr-naissance'))document.getElementById('pr-naissance').value=u.date_naissance||'';if(document.getElementById('pr-lieu'))document.getElementById('pr-lieu').value=u.lieu_naissance||'';if(document.getElementById('pr-nationalite'))document.getElementById('pr-nationalite').value=u.nationalite||'Béninoise';if(document.getElementById('pr-type'))document.getElementById('pr-type').value=u.type_compte||'Client';if(document.getElementById('pr-tel'))document.getElementById('pr-tel').value=u.whatsapp||'';if(document.getElementById('pr-email'))document.getElementById('pr-email').value=u.email||'';if(document.getElementById('pr-pass'))document.getElementById('pr-pass').value='';}
+  if(logged&&u){if(nomEl){nomEl.innerText=u.nom_prenoms||'';nomEl.classList.remove('hidden');}if(inputNom){inputNom.value=u.nom_prenoms||'';inputNom.classList.add('hidden');}if(document.getElementById('pr-naissance'))document.getElementById('pr-naissance').value=u.date_naissance||'';if(document.getElementById('pr-lieu'))document.getElementById('pr-lieu').value=u.lieu_naissance||'';if(document.getElementById('pr-nationalite'))document.getElementById('pr-nationalite').value=u.nationalite||'Béninoise';if(document.getElementById('pr-type'))document.getElementById('pr-type').value=u.type_compte||'Client';if(document.getElementById('pr-tel'))document.getElementById('pr-tel').value=u.whatsapp||'';if(document.getElementById('pr-email'))document.getElementById('pr-email').value=u.email||'';
+  let setTxt=(id,v)=>{let el=document.getElementById(id);if(el)el.innerText=v||'-';};
+  setTxt('d-nom',u.nom_prenoms);setTxt('d-naissance',u.date_naissance);setTxt('d-lieu',u.lieu_naissance);setTxt('d-nationalite',u.nationalite);setTxt('d-type',u.type_compte);setTxt('d-tel',u.whatsapp);setTxt('d-email',u.email);
+  if(document.getElementById('pr-pass'))document.getElementById('pr-pass').value='';}
   else{if(nomEl)nomEl.classList.add('hidden');if(inputNom)inputNom.classList.remove('hidden');}
   majHeaderAvatar();
 }
