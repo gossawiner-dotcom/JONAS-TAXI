@@ -96,7 +96,8 @@ input,select{width:100%;padding:15px;border:1.5px solid #E2E8F0;border-radius:14
 <div class="footer"><div class="logo">JONAS<span>TAXI</span></div><p><b>JONAS TAXI est la super application n°1 au Bénin</b> qui fournit des services de transport, de livraison et financiers à la demande dans une seule application.<br><br>Notre mission est de faire sourire le Bénin. 😊</p><h3>Adresse</h3><p>Direction Générale JONAS TAXI, Godomey<br>(Face au Marché de Godomey), Cotonou, Bénin</p><h3>Nous contacter</h3><p>E-mail - support@jonas-taxi.com</p><hr><h3>Suivez nous</h3><div class="soc"><a href="https://instagram.com/jonastaxi.benin" target="_blank">📸</a><a href="https://youtube.com/@jonastaxi" target="_blank">▶️</a></div></div>
 <div class="copy"><b>© Copyright JONAS TAXI 2026</b><br><br><a href="#">Politique de confidentialité</a><a href="#">Conditions Générales d'Utilisation</a></div>
 
-<!-- BARRE DU BAS : SEUL PROFIL, CENTRÉ - MENU ET DÉCOUVRIR SUPPRIMÉS DÉFINITIVEMENT -->
+<!-- RÈGLE OBLIGATOIRE : SI HAUT EXISTE, BAS DISPARAÎT ET VICE VERSA -->
+<!-- Menu + Découvrir supprimés définitivement, il ne reste que Profil -->
 <div class="bottom-nav" id="bottomNav"><button id="btnProfil" onclick="showTab('profil',this)"><span>👤</span>Profil</button></div>
 
 <script>
@@ -117,14 +118,38 @@ async function motDePasseOublie(){let email=document.getElementById('pr-email').
 async function uploadPhotoToStorage(file,email){if(!file)return null;let ext=file.name.split('.').pop().toLowerCase();if(!['jpg','jpeg','png','webp'].includes(ext))ext='jpg';let fileName=email.toLowerCase().replace(/[^a-z0-9]/g,'_')+"_"+Date.now()+"."+ext;let r=await fetch(SUPABASE_URL+"/storage/v1/object/avatars/"+fileName,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":file.type||"image/jpeg"},body:file});if(!r.ok)return null;return SUPABASE_URL+"/storage/v1/object/public/avatars/"+fileName;}
 function togglePass(id,eyeId){let p=document.getElementById(id);let e=document.getElementById(eyeId);if(p.type==='password'){p.type='text';e.innerText='🙈';}else{p.type='password';e.innerText='👁️';}}
 function viderFormulaire(){let f=document.getElementById('form-profil');if(f)f.reset();['pr-nom','pr-naissance','pr-lieu','pr-tel','pr-email','pr-pass'].forEach(id=>{let el=document.getElementById(id);if(el)el.value='';});let nat=document.getElementById('pr-nationalite');if(nat)nat.value='Béninoise';let typ=document.getElementById('pr-type');if(typ)typ.value='Client';let photo=document.getElementById('pr-photo');if(photo)photo.value='';selectedPhotoFile=null;previewPhoto=null;let img=document.getElementById('avatar-img');if(img){img.src='';img.style.display='none';}let ic=document.getElementById('avatar-icon');if(ic)ic.style.display='block';let nomA=document.getElementById('nom-affiche');if(nomA){nomA.innerText='';nomA.classList.add('hidden');}}
-function majHeaderAvatar(){let logged=isLogged();let wrap=document.getElementById('header-avatar');let spacer=document.getElementById('header-spacer');if(!wrap)return;if(!logged){wrap.classList.add('hidden');if(spacer)spacer.classList.remove('hidden');return;}wrap.classList.remove('hidden');if(spacer)spacer.classList.add('hidden');let u=getUser();let ph=u?u.photo_url:null;let img=document.getElementById('header-avatar-img');let ic=document.getElementById('header-avatar-icon');if(ph&&img){img.src=ph;img.style.display='block';if(ic)ic.style.display='none';}else{if(img){img.src='';img.style.display='none';}if(ic)ic.style.display='block';}}
+function majHeaderAvatar(){
+  // RÈGLE OBLIGATOIRE : SI HAUT EXISTE, BAS DISPARAÎT ET VICE VERSA
+  let logged=isLogged();
+  let wrap=document.getElementById('header-avatar');
+  let spacer=document.getElementById('header-spacer');
+  let nav=document.getElementById('bottomNav');
+  let bP=document.getElementById('btnProfil');
+  if(logged){
+    // HAUT EXISTE : photo en haut à gauche visible
+    if(wrap)wrap.classList.remove('hidden');
+    if(spacer)spacer.classList.add('hidden');
+    // BAS DISPARAÎT : on cache toute la barre du bas + Profil
+    if(nav)nav.classList.add('hidden');
+    if(bP)bP.classList.add('hidden');
+  } else {
+    // HAUT N'EXISTE PAS : pas de photo en haut
+    if(wrap)wrap.classList.add('hidden');
+    if(spacer)spacer.classList.remove('hidden');
+    // BAS APPARAÎT : Profil centré en bas
+    if(nav)nav.classList.remove('hidden');
+    if(bP)bP.classList.remove('hidden');
+  }
+  let u=getUser();let ph=u?u.photo_url:null;let img=document.getElementById('header-avatar-img');let ic=document.getElementById('header-avatar-icon');
+  if(logged&&ph&&img){img.src=ph;img.style.display='block';if(ic)ic.style.display='none';}
+  else{if(img){img.src='';img.style.display='none';}if(ic)ic.style.display='block';}
+}
 function setMode(m){authMode=m;document.getElementById('link-inscrire').classList.toggle('active',m==='inscrire');document.getElementById('link-existe').classList.toggle('active',m==='existe');if(m==='inscrire'&&!isLogged()){viderFormulaire();}if(m==='existe'&&!isLogged()){let e=document.getElementById('pr-email');let p=document.getElementById('pr-pass');if(e)e.value='';if(p)p.value='';}majCompteUI();}
 function ouvrirMenu(){document.getElementById("sideMenu").classList.add("show");document.getElementById("overlay").classList.add("show")}
 function fermerMenu(){document.getElementById("sideMenu").classList.remove("show");document.getElementById("overlay").classList.remove("show")}
 function changerPhoto(e){let f=e.target.files[0];if(!f)return;selectedPhotoFile=f;let r=new FileReader();r.onload=function(ev){previewPhoto=ev.target.result;let img=document.getElementById('avatar-img');let ic=document.getElementById('avatar-icon');if(img){img.src=previewPhoto;img.style.display='block';}if(ic)ic.style.display='none';let u=getUser();if(u&&u.email){uploadPhotoToStorage(f,u.email).then(function(url){if(!url)return;u.photo_url=url;let s=getSession();s.user=u;setSession(s);if(u.id)supa("profils","PATCH",{photo_url:url},"?id=eq."+u.id);else supa("profils","PATCH",{photo_url:url},"?email=eq."+encodeURIComponent(u.email));majCompteUI();toast('Photo mise à jour dans Supabase !');});}};r.readAsDataURL(f);}
 function majCompteUI(){
   let logged=isLogged();let u=getUser();
-  // BARRE DU BAS : SEUL PROFIL CENTRÉ, TOUJOURS. MENU ET DÉCOUVRIR SUPPRIMÉS DÉFINITIVEMENT.
   document.getElementById('bloc-photo-nom').classList.toggle('hidden',!(authMode==='inscrire'||logged));
   document.getElementById('champs-details').classList.toggle('hidden',!(authMode==='inscrire'&&!logged));
   document.getElementById('champs-login').classList.toggle('hidden',logged);
