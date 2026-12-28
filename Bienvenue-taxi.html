@@ -46,7 +46,9 @@ input,select{width:100%;padding:15px;border:1.5px solid #E2E8F0;border-radius:14
 .pays{display:flex;flex-wrap:wrap;gap:8px}.pays span{background:#fff;border:1px solid #E2E8F0;padding:11px 15px;border-radius:25px;font-weight:700;font-size:14px}
 .hidden{display:none}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 14px;border-top:1px solid #E2E8F0;z-index:40}
+.bottom-nav.center-only{justify-content:center;gap:60px}
 .bottom-nav button{border:none;background:none;font-size:15px;font-weight:800;color:#0B1D3A;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;flex:1}
+.bottom-nav.center-only button{flex:0;min-width:100px}
 .bottom-nav button span{font-size:32px}
 .gz{display:flex;gap:16px;margin:28px 0;align-items:flex-start}.gz-icon{width:88px;height:88px;min-width:88px;border-radius:50%;background:#E8F5E9;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gz-icon img{width:100%;height:100%;object-fit:cover}.gz h3{font-size:22px;line-height:1.2;color:#111}.gz p{font-size:16px;color:#333;line-height:1.55;margin-top:8px}
@@ -135,7 +137,7 @@ input,select{width:100%;padding:15px;border:1.5px solid #E2E8F0;border-radius:14
 <div class="footer"><div class="logo">JONAS<span>TAXI</span></div><p><b>JONAS TAXI est la super application n°1 au Bénin</b> qui fournit des services de transport, de livraison et financiers à la demande dans une seule application.<br><br>Notre mission est de faire sourire le Bénin. 😊</p><h3>Adresse</h3><p>Direction Générale JONAS TAXI, Godomey<br>(Face au Marché de Godomey), Cotonou, Bénin</p><h3>Nous contacter</h3><p>E-mail - support@jonas-taxi.com</p><hr><h3>Suivez nous</h3><div class="soc"><a href="https://instagram.com/jonastaxi.benin" target="_blank">📸</a><a href="https://youtube.com/@jonastaxi" target="_blank">▶️</a></div></div>
 <div class="copy"><b>© Copyright JONAS TAXI 2026</b><br><br><a href="#">Politique de confidentialité</a><a href="#">Conditions Générales d'Utilisation</a></div>
 
-<div class="bottom-nav hidden" id="bottomNav"><button onclick="ouvrirMenu()"><span>☰</span>Menu</button><button onclick="ouvrirDecouvrir()"><span>✨</span>Découvrir</button><button onclick="showTab('profil',this)"><span>👤</span>Profil</button></div>
+<div class="bottom-nav" id="bottomNav"><button id="btnMenu" onclick="ouvrirMenu()"><span>☰</span>Menu</button><button id="btnDecouvrir" onclick="ouvrirDecouvrir()"><span>✨</span>Découvrir</button><button id="btnProfil" onclick="showTab('profil',this)"><span>👤</span>Profil</button></div>
 
 <script>
 const SUPABASE_URL="https://drzvbfahbpsohdecjati.supabase.co";
@@ -161,7 +163,42 @@ function ouvrirMenu(){if(!isLogged()){toast('Connecte-toi d’abord dans Profil 
 function fermerMenu(){document.getElementById("sideMenu").classList.remove("show");document.getElementById("overlay").classList.remove("show")}
 function ouvrirDecouvrir(){if(!isLogged()){toast('Connecte-toi d’abord pour débloquer Découvrir',false);showTab('profil',null);return;}showTab('decouvrir',null);}
 function changerPhoto(e){let f=e.target.files[0];if(!f)return;selectedPhotoFile=f;let r=new FileReader();r.onload=function(ev){previewPhoto=ev.target.result;let img=document.getElementById('avatar-img');let ic=document.getElementById('avatar-icon');if(img){img.src=previewPhoto;img.style.display='block';}if(ic)ic.style.display='none';let u=getUser();if(u&&u.email){uploadPhotoToStorage(f,u.email).then(function(url){if(!url)return;u.photo_url=url;let s=getSession();s.user=u;setSession(s);if(u.id)supa("profils","PATCH",{photo_url:url},"?id=eq."+u.id);else supa("profils","PATCH",{photo_url:url},"?email=eq."+encodeURIComponent(u.email));majCompteUI();toast('Photo mise à jour dans Supabase !');});}};r.readAsDataURL(f);}
-function majCompteUI(){let logged=isLogged();let u=getUser();document.getElementById('bottomNav').classList.toggle('hidden',!logged);document.getElementById('bloc-photo-nom').classList.toggle('hidden',!(authMode==='inscrire'||logged));document.getElementById('champs-details').classList.toggle('hidden',!(authMode==='inscrire'&&!logged));document.getElementById('champs-login').classList.toggle('hidden',logged);document.getElementById('auth-links').style.display=logged?'none':'flex';let btnChanger=document.getElementById('btn-changer-mdp');if(btnChanger)btnChanger.classList.toggle('hidden',!logged);let btn=document.getElementById('btn-unique');if(logged){btn.innerText='🚪 SE DÉCONNECTER';btn.style.background='#FEE2E2';btn.style.color='#991B1B';}else if(authMode==='existe'){btn.innerText='🔑 SE CONNECTER';btn.style.background='#0B1D3A';btn.style.color='#fff';}else{btn.innerText="📝 S'INSCRIRE";btn.style.background='#00C2A8';btn.style.color='#0B1D3A';}if(!logged){let na=document.getElementById('nom-affiche');if(na)na.classList.add('hidden');}let ph=logged&&u?u.photo_url:(authMode==='inscrire'?previewPhoto:null);if(ph){let img=document.getElementById('avatar-img');let ic=document.getElementById('avatar-icon');if(img){img.src=ph;img.style.display='block';}if(ic)ic.style.display='none';}let nomEl=document.getElementById('nom-affiche');let inputNom=document.getElementById('pr-nom');if(logged&&u){if(nomEl){nomEl.innerText=u.nom_prenoms||'';nomEl.classList.remove('hidden');}if(inputNom){inputNom.value=u.nom_prenoms||'';inputNom.classList.add('hidden');}if(document.getElementById('pr-naissance'))document.getElementById('pr-naissance').value=u.date_naissance||'';if(document.getElementById('pr-lieu'))document.getElementById('pr-lieu').value=u.lieu_naissance||'';if(document.getElementById('pr-nationalite'))document.getElementById('pr-nationalite').value=u.nationalite||'Béninoise';if(document.getElementById('pr-type'))document.getElementById('pr-type').value=u.type_compte||'Client';if(document.getElementById('pr-tel'))document.getElementById('pr-tel').value=u.whatsapp||'';if(document.getElementById('pr-email'))document.getElementById('pr-email').value=u.email||'';if(document.getElementById('pr-pass'))document.getElementById('pr-pass').value='';}else{if(nomEl)nomEl.classList.add('hidden');if(inputNom)inputNom.classList.remove('hidden');}majHeaderAvatar();}
+function majCompteUI(){
+  let logged=isLogged();let u=getUser();
+  // REGLE BARRE DU BAS :
+  // Hors compte -> seul Profil au milieu
+  // Connecté -> seuls Menu + Découvrir, bien centrés équitablement
+  let nav=document.getElementById('bottomNav');
+  let bM=document.getElementById('btnMenu');
+  let bD=document.getElementById('btnDecouvrir');
+  let bP=document.getElementById('btnProfil');
+  if(nav){nav.classList.remove('hidden');nav.classList.add('center-only');}
+  if(logged){
+    if(bM) bM.classList.remove('hidden');
+    if(bD) bD.classList.remove('hidden');
+    if(bP) bP.classList.add('hidden');
+  }else{
+    if(bM) bM.classList.add('hidden');
+    if(bD) bD.classList.add('hidden');
+    if(bP) bP.classList.remove('hidden');
+  }
+  document.getElementById('bloc-photo-nom').classList.toggle('hidden',!(authMode==='inscrire'||logged));
+  document.getElementById('champs-details').classList.toggle('hidden',!(authMode==='inscrire'&&!logged));
+  document.getElementById('champs-login').classList.toggle('hidden',logged);
+  document.getElementById('auth-links').style.display=logged?'none':'flex';
+  let btnChanger=document.getElementById('btn-changer-mdp');if(btnChanger)btnChanger.classList.toggle('hidden',!logged);
+  let btn=document.getElementById('btn-unique');
+  if(logged){btn.innerText='🚪 SE DÉCONNECTER';btn.style.background='#FEE2E2';btn.style.color='#991B1B';}
+  else if(authMode==='existe'){btn.innerText='🔑 SE CONNECTER';btn.style.background='#0B1D3A';btn.style.color='#fff';}
+  else{btn.innerText="📝 S'INSCRIRE";btn.style.background='#00C2A8';btn.style.color='#0B1D3A';}
+  if(!logged){let na=document.getElementById('nom-affiche');if(na)na.classList.add('hidden');}
+  let ph=logged&&u?u.photo_url:(authMode==='inscrire'?previewPhoto:null);
+  if(ph){let img=document.getElementById('avatar-img');let ic=document.getElementById('avatar-icon');if(img){img.src=ph;img.style.display='block';}if(ic)ic.style.display='none';}
+  let nomEl=document.getElementById('nom-affiche');let inputNom=document.getElementById('pr-nom');
+  if(logged&&u){if(nomEl){nomEl.innerText=u.nom_prenoms||'';nomEl.classList.remove('hidden');}if(inputNom){inputNom.value=u.nom_prenoms||'';inputNom.classList.add('hidden');}if(document.getElementById('pr-naissance'))document.getElementById('pr-naissance').value=u.date_naissance||'';if(document.getElementById('pr-lieu'))document.getElementById('pr-lieu').value=u.lieu_naissance||'';if(document.getElementById('pr-nationalite'))document.getElementById('pr-nationalite').value=u.nationalite||'Béninoise';if(document.getElementById('pr-type'))document.getElementById('pr-type').value=u.type_compte||'Client';if(document.getElementById('pr-tel'))document.getElementById('pr-tel').value=u.whatsapp||'';if(document.getElementById('pr-email'))document.getElementById('pr-email').value=u.email||'';if(document.getElementById('pr-pass'))document.getElementById('pr-pass').value='';}
+  else{if(nomEl)nomEl.classList.add('hidden');if(inputNom)inputNom.classList.remove('hidden');}
+  majHeaderAvatar();
+}
 if(!isLogged()){viderFormulaire();authMode='inscrire';}majCompteUI();
 let current=0;const slides=document.querySelectorAll('.slide');const dotsBox=document.getElementById('dots');slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsBox.appendChild(d);});
 function goSlide(n){slides[current].classList.remove('active');document.querySelectorAll('.dot')[current].classList.remove('active');current=n;slides[current].classList.add('active');document.querySelectorAll('.dot')[current].classList.add('active');}
