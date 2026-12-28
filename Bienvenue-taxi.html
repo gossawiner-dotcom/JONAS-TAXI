@@ -126,6 +126,8 @@ function majCompteUI(){
   let logged=isLogged();let u=getUser();
   let nav=document.getElementById('bottomNav');let bM=document.getElementById('btnMenu');let bD=document.getElementById('btnDecouvrir');let bP=document.getElementById('btnProfil');
   if(nav){nav.classList.remove('hidden');nav.classList.add('center-only');}
+  // NON CONNECTÉ : on supprime les deux éléments Menu + Découvrir, seul Profil centré en bas
+  // CONNECTÉ : Menu + Découvrir s'affichent, Profil du bas supprimé, photo en haut à gauche
   if(logged){if(bM)bM.classList.remove('hidden');if(bD)bD.classList.remove('hidden');if(bP)bP.classList.add('hidden');}
   else{if(bM)bM.classList.add('hidden');if(bD)bD.classList.add('hidden');if(bP)bP.classList.remove('hidden');}
   document.getElementById('bloc-photo-nom').classList.toggle('hidden',!(authMode==='inscrire'||logged));
