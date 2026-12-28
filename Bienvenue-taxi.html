@@ -170,8 +170,47 @@ let touchX=0;document.getElementById('heroSlider').addEventListener('touchstart'
 function showTab(n,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');['client','chauffeur','marchand','gestionnaire','profil','decouvrir'].forEach(k=>{document.getElementById('tab-'+k).classList.toggle('hidden',n!==k)});const map={client:0,chauffeur:1,marchand:2,gestionnaire:3};if(map[n]!==undefined){document.querySelectorAll('.tabs button')[map[n]].classList.add('active')}window.scrollTo({top:0,behavior:'smooth'});}
 function commander(type){let t=type||'Course';const msg=`Bonjour JONAS TAXI, je veux commander - ${t}.%0AJe suis à - %0AJe veux aller à - `;window.open(`https://wa.me/22900000000?text=${msg}`,'_blank');}
 async function actionCompte(){let logged=isLogged();if(logged){setSession(null);authMode='existe';viderFormulaire();majCompteUI();toast('Tu es déconnecté. Rien ne reste dans ce téléphone, tout est dans Supabase.');showTab('profil',null);return;}if(authMode==='existe'){await connecterCompte();}else{await inscrireCompte();}}
-async function inscrireCompte(){let email=document.getElementById('pr-email').value.trim();let pass=document.getElementById('pr-pass').value;let nom=document.getElementById('pr-nom').value;let tel=document.getElementById('pr-tel').value;if(!nom||!tel||!email||!pass){toast('Remplis au moins Nom, WhatsApp, Email et Mot de passe',false);return;}let err=verifierMotDePasse(pass);if(err){toast(err,false);return;}let btn=document.getElementById('btn-unique');btn.innerText='⏳...';try{let check=await supa("profils","GET",null,"?email=eq."+encodeURIComponent(email)+"&select=id");if(check&&check[0]){toast('Ce compte existe déjà. Touche Compte existe.',false);setMode('existe');return;}}catch(e){}let photoUrl=null;if(selectedPhotoFile){photoUrl=await uploadPhotoToStorage(selectedPhotoFile,email);}let authRes=await authSignUp(email,pass);if(!authRes||!authRes.user){toast('Ce compte existe déjà ou Email invalide. Touche Compte existe.',false);majCompteUI();return;}let d={nom_prenoms:nom,date_naissance:document.getElementById('pr-naissance').value||null,lieu_naissance:document.getElementById('pr-lieu').value,nationalite:document.getElementById('pr-nationalite').value,type_compte:document.getElementById('pr-type').value,whatsapp:tel,email:email,mot_de_passe:null,photo_url:photoUrl,auth_id:authRes.user.id};let created=null;try{created=await supa("profils","POST",d);}catch(e){}let profil=(created&&created[0])?created[0]:d;setSession({token:authRes.access_token||null,user:profil});authMode='inscrire';majCompteUI();toast('Compte créé et sécurisé dans Supabase ! Bienvenue '+nom);showTab('client',document.querySelectorAll('.tabs button')[0]);}
-async function connecterCompte(){let email=document.getElementById('pr-email').value.trim();let pass=document.getElementById('pr-pass').value;if(!email||!pass){toast('Mets ton Email et ton Mot de passe',false);return;}let btn=document.getElementById('btn-unique');btn.innerText='⏳...';let authRes=await authSignIn(email,pass);if(!authRes||!authRes.user){toast('Email ou mot de passe incorrect.',false);majCompteUI();return;}let profil=null;try{let res=await supa("profils","GET",null,"?email=eq."+encodeURIComponent(email)+"&select=*");if(res&&res[0])profil=res[0];}catch(e){}if(!profil){toast('Compte Auth OK mais profil introuvable. Réinscris-toi.',false);majCompteUI();return;}setSession({token:authRes.access_token||null,user:profil});authMode='inscrire';majCompteUI();toast('Connexion réussie ! Bienvenue '+profil.nom_prenoms);showTab('client',document.querySelectorAll('.tabs button')[0]);}
+async function inscrireCompte(){
+  let email=document.getElementById('pr-email').value.trim();
+  let pass=document.getElementById('pr-pass').value;
+  let nom=document.getElementById('pr-nom').value;
+  let tel=document.getElementById('pr-tel').value;
+  if(!nom||!tel||!email||!pass){toast('Remplis au moins Nom, WhatsApp, Email et Mot de passe',false);return;}
+  let err=verifierMotDePasse(pass);if(err){toast(err,false);return;}
+  let btn=document.getElementById('btn-unique');btn.innerText='⏳...';
+  try{
+    let check=await supa("profils","GET",null,"?email=eq."+encodeURIComponent(email)+"&select=id");
+    if(check&&check[0]){toast('Ce compte existe déjà. Je te connecte...');setMode('existe');document.getElementById('pr-email').value=email;document.getElementById('pr-pass').value=pass;await connecterCompte();return;}
+  }catch(e){}
+  let photoUrl=null;if(selectedPhotoFile){photoUrl=await uploadPhotoToStorage(selectedPhotoFile,email);}
+  let authRes=await authSignUp(email,pass);
+  if(!authRes||!authRes.user){toast('Compte déjà créé. Je te connecte...');await connecterCompte();return;}
+  if(!authRes.access_token && authRes.user && !authRes.user.confirmed_at){toast('Vérifie ta boîte mail pour confirmer, puis touche Compte existe.',false);majCompteUI();return;}
+  let d={nom_prenoms:nom,date_naissance:document.getElementById('pr-naissance').value||null,lieu_naissance:document.getElementById('pr-lieu').value,nationalite:document.getElementById('pr-nationalite').value,type_compte:document.getElementById('pr-type').value,whatsapp:tel,email:email,mot_de_passe:null,photo_url:photoUrl,auth_id:authRes.user.id};
+  let created=null;try{created=await supa("profils","POST",d);}catch(e){console.log(e);}
+  let profil=(created&&created[0])?created[0]:d;
+  setSession({token:authRes.access_token||null,user:profil});
+  authMode='inscrire';majCompteUI();toast('Compte créé et sécurisé dans Supabase ! Bienvenue '+nom);showTab('client',document.querySelectorAll('.tabs button')[0]);
+}
+async function connecterCompte(){
+  let email=document.getElementById('pr-email').value.trim();
+  let pass=document.getElementById('pr-pass').value;
+  if(!email||!pass){toast('Mets ton Email et ton Mot de passe',false);return;}
+  let btn=document.getElementById('btn-unique');btn.innerText='⏳...';
+  let authRes=await authSignIn(email,pass);
+  if(!authRes||!authRes.user){toast('Email ou mot de passe incorrect.',false);majCompteUI();return;}
+  let profil=null;
+  try{let res=await supa("profils","GET",null,"?email=eq."+encodeURIComponent(email)+"&select=*");if(res&&res[0])profil=res[0];}catch(e){}
+  if(!profil){
+    toast('Je répare ton profil...');
+    let nom=document.getElementById('pr-nom').value||email.split('@')[0];
+    let tel=document.getElementById('pr-tel').value||'';
+    let d={nom_prenoms:nom,whatsapp:tel,email:email,auth_id:authRes.user.id,type_compte:'Client',nationalite:'Béninoise'};
+    try{let created=await supa("profils","POST",d);if(created&&created[0])profil=created[0];else profil=d;}catch(e){profil=d;}
+  }
+  setSession({token:authRes.access_token||null,user:profil});
+  authMode='inscrire';majCompteUI();toast('Connexion réussie ! Bienvenue '+(profil.nom_prenoms||''));showTab('client',document.querySelectorAll('.tabs button')[0]);
+}
 async function inscrireChauffeur(){const nom=document.getElementById('ch-nom').value||'Chauffeur';const tel=document.getElementById('ch-tel').value||'';const veh=document.getElementById('ch-veh').value;let obj={nom:nom,telephone:tel,whatsapp:tel,vehicule:veh,statut:"En attente"};try{await supa("chauffeurs","POST",obj);}catch(e){toast('Erreur Supabase, vérifie ta connexion',false);return;}toast('Inscription enregistrée dans Supabase ! En attente.');const msg=`Bonjour JONAS TAXI, je veux devenir chauffeur.%0ANom - ${nom}%0ATel - ${tel}%0A${veh}`;window.open(`https://wa.me/22900000000?text=${msg}`,'_blank');}
 async function inscrireMarchand(){const nom=document.getElementById('ma-nom').value||'Marchand';const tel=document.getElementById('ma-tel').value||'';const type=document.getElementById('ma-type').value||'';let obj={nom:nom,telephone:tel,whatsapp:tel,type:type,statut:"En attente"};try{await supa("marchands","POST",obj);}catch(e){toast('Erreur Supabase, vérifie ta connexion',false);return;}toast('Merci ! Enregistré dans Supabase.');}
 async function inscrireGestionnaire(){const nom=document.getElementById('ge-nom').value||'Gestionnaire';const tel=document.getElementById('ge-tel').value||'';const role=document.getElementById('ge-role').value;let obj={nom:nom,telephone:tel,whatsapp:tel,role:role,statut:"En attente"};try{await supa("gestionnaires","POST",obj);}catch(e){toast('Erreur Supabase, vérifie ta connexion',false);return;}toast('Demande envoyée ! Enregistrée dans Supabase.');const msg=`Bonjour JONAS TAXI, je veux devenir gestionnaire.%0ANom - ${nom}%0ATel - ${tel}%0A${role}`;window.open(`https://wa.me/22900000000?text=${msg}`,'_blank');}
