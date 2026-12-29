@@ -11,7 +11,11 @@ body{background:#F8FAFC;color:#0B1D3A;padding-bottom:80px;overflow-x:hidden}
 header{background:rgba(11,29,58,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;z-index:30}
 .logo{font-size:27px;font-weight:900;letter-spacing:-.5px;color:#fff}.logo span{background:linear-gradient(135deg,#00C2A8,#00E5C0);color:#0B1D3A;padding:2px 9px;border-radius:8px}
 .btn-top{background:#00C2A8;color:#0B1D3A;border:none;padding:10px 18px;border-radius:25px;font-weight:900}
-.menu{font-size:26px;color:#fff}
+.menu{font-size:26px;color:#fff;cursor:pointer}
+.sm{display:none;position:fixed;top:0;right:0;width:320px;max-width:95%;height:100%;background:#fff;z-index:100;padding:20px 10px}
+.sm.show{display:block}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+.ov.show{display:block}
 .hero-slider{position:relative;width:100%;max-width:100%;height:380px;overflow:hidden;background:#0B1D3A;display:flex;align-items:center;justify-content:center}
 .slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .slide.active{opacity:1;transform:translateX(0)}
@@ -53,19 +57,21 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
 </style>
 </head>
 <body>
-<header><div class="logo">JONAS<span>TAXI</span></div><button class="btn-top" onclick="window.location.href='Bienvenue-taxi.html'">BIENVENUE</button><div class="menu">☰</div></header>
+<header><div class="logo">JONAS<span>TAXI</span></div><button class="btn-top" onclick="window.location.href='Bienvenue-taxi.html'">BIENVENUE</button><div class="menu" onclick="document.getElementById('sm').classList.add('show');document.getElementById('ov').classList.add('show')">☰</div></header>
+<div class="ov" id="ov" onclick="fm()"></div>
+<div class="sm" id="sm"><div style="text-align:right;font-size:24px;cursor:pointer" onclick="fm()">✕</div><h3 style="text-align:center">MENU</h3><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Clients-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">1 - NOS CLIENTS</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Chaufs-Zems-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">2 - NOS CHAUFFEURS / ZEMS</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Marchands-Autres-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">3 - NOS MARCHANDS ET AUTRES</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Gestionnaire-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">4 - NOS GESTIONNAIRES</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Fullstack-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">5 - NOTRE FULLSTACK</a></div>
 <div class="hero-slider" id="heroSlider">
   <button class="arrow left" onclick="prevSlide()">‹</button><button class="arrow right" onclick="nextSlide()">›</button>
-  <div class="slide active"><img src="https://images.unsplash.com/photo-1502920514313-52581002a659?w=900&q=80"><div class="slide-text"><h1>Mieux qu'un taxi — <b>Super App tout-en-un au Bénin</b></h1><p>Godomey • Cotonou • Calavi • Ouidah • Porto-Novo</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80"><div class="slide-text"><h1>Zem Moto - Rapide, même aux heures de pointe</h1><p>Godomey → Cotonou en 15 min. À partir de 500 FCFA.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=900&q=80"><div class="slide-text"><h1>Tricycle - Couvert, pour toute la famille</h1><p>À l'abri du soleil et de la pluie. À partir de 1000 FCFA.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?w=900&q=80"><div class="slide-text"><h1>Livraison & Coursier - On livre pour toi</h1><p>Colis, nourriture, documents. On vient chercher, on livre.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80"><div class="slide-text"><h1>Restauration - Commande, on te livre chaud</h1><p>Poulet, riz, pizza, jus. À ta porte à Godomey.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?w=900&q=80"><div class="slide-text"><h1>Gaz - Bouteille livrée à ta porte</h1><p>Plus besoin de porter. On te livre en 30 min.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&q=80"><div class="slide-text"><h1>Voyagez en sécurité - SOS, partage, 24/7</h1><p>Tes proches suivent ton trajet. Chauffeurs vérifiés.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=80"><div class="slide-text"><h1>JONAS TAXI, c'est le Bénin - Cotonou, Godomey, Calavi</h1><p>Notre mission : faire sourire le Bénin.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80"><div class="slide-text"><h1>Taxi Voiture climatisée avec chauffeur vérifié</h1><p>Confort, sécurité, prix fixe. Pas de négociation.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1517732306141-e8f829eb9bf6?w=900&q=80"><div class="slide-text"><h1>Flotte JONAS TAXI - Rejoins les Champions</h1><p>Taxi, Zem, Tricycle. Gagne de l'argent avec nous.</p></div></div>
+  <div class="slide active"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=80"><div class="slide-text"><h1>Développeur Logiciel — <b>On code JONAS TAXI au Bénin</b></h1><p>Godomey • Cotonou • Calavi • Ouidah • Porto-Novo</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=80"><div class="slide-text"><h1>Programmeur — Code, App et Innovation</h1><p>Notre équipe construit la Super App JONAS TAXI.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80"><div class="slide-text"><h1>Réseau Informatique — Serveurs & Connexion 24/7</h1><p>Un réseau stable pour commander à tout moment.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=80"><div class="slide-text"><h1>Développeurs Fullstack — On travaille en équipe</h1><p>Design, code, test, lancement. 100% Bénin.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&q=80"><div class="slide-text"><h1>Programmeur Logiciel — Ton App, notre Code</h1><p>Commande, livraison, paiement, tout dans une App.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&q=80"><div class="slide-text"><h1>Réseau Mondial — Connecté partout</h1><p>Godomey connecté au monde entier.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80"><div class="slide-text"><h1>Sécurité Réseau — Tes données protégées</h1><p>Chauffeurs vérifiés, trajets suivis, SOS 24/7.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=900&q=80"><div class="slide-text"><h1>Développeur — On apprend, on code, on avance</h1><p>Notre mission : faire sourire le Bénin avec la tech.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80"><div class="slide-text"><h1>Femme Ingénieure — La Tech au Bénin</h1><p>Des femmes développeuses chez JONAS TAXI.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=80"><div class="slide-text"><h1>Fullstack JONAS TAXI — Rejoins les Champions Tech</h1><p>Réseau, Logiciel, Développement. Gagne avec nous.</p></div></div>
   <div class="dots" id="dots"></div>
 </div>
 <div class="cta" onclick="commander()">COMMANDER MAINTENANT - <span>Prix fixe, pas de négociation</span></div>
@@ -138,6 +144,7 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
   <button onclick="alert('Mon profil JONAS TAXI - Bientôt : historique, points JonasWin')"><span>👤</span>Profil</button>
 </div>
 <script>
+function fm(){document.getElementById('sm').classList.remove('show');document.getElementById('ov').classList.remove('show')}
 let current=0;const slides=document.querySelectorAll('.slide');const dotsBox=document.getElementById('dots');
 slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsBox.appendChild(d);});
 function goSlide(n){slides[current].classList.remove('active');document.querySelectorAll('.dot')[current].classList.remove('active');current=n;slides[current].classList.add('active');document.querySelectorAll('.dot')[current].classList.add('active');}
