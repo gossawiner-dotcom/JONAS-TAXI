@@ -19,7 +19,7 @@ header{background:rgba(11,29,58,.95);backdrop-filter:blur(10px);display:flex;jus
 .hero-slider{position:relative;width:100%;max-width:100%;height:380px;overflow:hidden;background:#0B1D3A;display:flex;align-items:center;justify-content:center}
 .slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .slide.active{opacity:1;transform:translateX(0)}
-.slide img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;max-width:100%;filter:brightness(1.08) contrast(1.06) saturate(1.1)}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;max-width:100%}
 .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,29,58,.85),transparent 55%)}
 .slide-text{position:absolute;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);width:calc(100% - 32px);max-width:480px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);color:#fff;padding:16px;border-radius:18px;text-align:center;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .slide.active .slide-text{transform:translateX(-50%) translateY(0)}
@@ -30,7 +30,7 @@ header{background:rgba(11,29,58,.95);backdrop-filter:blur(10px);display:flex;jus
 .arrow.left{left:10px}.arrow.right{right:10px}
 .cta{background:linear-gradient(135deg,#0B1D3A,#123A6B);color:#fff;text-align:center;padding:16px;font-weight:900;font-size:17px}
 .cta span{color:#00E5C0}
-.tabs{display:flex;gap:8px;padding:16px;overflow-x:auto;white-space:nowrap}.tabs button{padding:11px 12px;border-radius:30px;border:none;background:#E2E8F0;font-weight:800;font-size:11px;color:#0B1D3A;flex-shrink:0}.tabs button.active{background:#0B1D3A;color:#00E5C0;box-shadow:0 6px 16px rgba(11,29,58,.25)}
+.tabs{display:flex;gap:10px;padding:16px;overflow-x:auto;white-space:nowrap}.tabs button{padding:11px 22px;border-radius:30px;border:none;background:#E2E8F0;font-weight:800;font-size:15px;color:#0B1D3A}.tabs button.active{background:#0B1D3A;color:#00E5C0;box-shadow:0 6px 16px rgba(11,29,58,.25)}
 .pad{padding:5px 16px 20px}h2{font-size:26px;margin:24px 0 14px;line-height:1.2;letter-spacing:-.5px}h2.center{text-align:center}p.desc{font-size:16px;color:#64748B;line-height:1.6}
 .card{background:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 6px 20px rgba(11,29,58,.06);border:1px solid #F1F5F9}.card h3{font-size:20px;margin:10px 0 6px}.card p{font-size:15px;color:#64748B;line-height:1.5}
 .item{display:flex;gap:14px;margin-bottom:16px;background:#fff;padding:14px;border-radius:18px;box-shadow:0 4px 14px rgba(11,29,58,.05);align-items:center}.icon{width:58px;height:58px;background:linear-gradient(135deg,#E0FFF9,#CCFBF1);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}.item h3{font-size:17px}.item p{font-size:13.5px;color:#64748B;line-height:1.5}
@@ -59,28 +59,23 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
 <body>
 <header><div class="logo">JONAS<span>TAXI</span></div><button class="btn-top" onclick="window.location.href='Bienvenue-taxi.html'">BIENVENUE</button><div class="menu" onclick="document.getElementById('sm').classList.add('show');document.getElementById('ov').classList.add('show')">☰</div></header>
 <div class="ov" id="ov" onclick="fm()"></div>
-<div class="sm" id="sm"><div style="text-align:right;font-size:24px;cursor:pointer" onclick="fm()">✕</div><h3 style="text-align:center">MENU PILOTE</h3><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Bienvenue-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">1 PILOTE BIENVENUE</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Clients-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">2 PILOTE CLIENTS</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Chaufs-Zems-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">3 PILOTE CHAUFFEURS / ZEMS</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Marchands-Autres-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">4 PILOTE MARCHANDS</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Gestionnaire-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">5 PILOTE GESTIONNAIRES</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Fullstack-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">NOTRE FULLSTACK</a></div>
+<div class="sm" id="sm"><div style="text-align:right;font-size:24px;cursor:pointer" onclick="fm()">✕</div><h3 style="text-align:center;width:100%;margin:10px 0 15px">MENU</h3><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Clients-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">1 - NOS CLIENTS</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Chaufs-Zems-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">2 - NOS CHAUFFEURS / ZEMS</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Marchands-Autres-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">3 - NOS MARCHANDS ET AUTRES</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Gestionnaire-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">4 - NOS GESTIONNAIRES</a><a href="https://gossawiner-dotcom.github.io/JONAS-TAXI/Fullstack-taxi.html" style="display:block;padding:14px;font-weight:800;color:#0B1D3A;text-decoration:none">5 - NOTRE FULLSTACK</a></div>
 <div class="hero-slider" id="heroSlider">
   <button class="arrow left" onclick="prevSlide()">‹</button><button class="arrow right" onclick="nextSlide()">›</button>
-  <div class="slide active"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=90"><div class="slide-text"><h1>Équipe Développeurs — <b>On construit JONAS TAXI</b></h1><p>Godomey • Cotonou • Calavi • Une vraie équipe pro</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=90"><div class="slide-text"><h1>Programmeurs en Réunion — Stratégie & Code</h1><p>Chaque feature est pensée pour toi.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=90"><div class="slide-text"><h1>Jeunes Développeurs — Talent du Bénin</h1><p>La jeunesse béninoise code l'avenir.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=90"><div class="slide-text"><h1>Fullstack en Action — Deux écrans, un objectif</h1><p>Front + Back = Super App parfaite.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&q=90"><div class="slide-text"><h1>Atelier Code — On apprend, on crée</h1><p>Formation, pratique, excellence.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=90"><div class="slide-text"><h1>Développeuse Pro — Précise & Rapide</h1><p>Des femmes leaders dans la tech JONAS TAXI.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=90"><div class="slide-text"><h1>Réseau Informatique — Serveurs Pro & Sécurisés</h1><p>Connexion stable 24h/24, 7j/7.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=90"><div class="slide-text"><h1>Réseau Mondial — Godomey connecté au Monde</h1><p>Notre réseau ne dort jamais.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=90"><div class="slide-text"><h1>Confiance & Professionnalisme — On serre la main</h1><p>Clients, chauffeurs, partenaires : une famille.</p></div></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1200&q=90"><div class="slide-text"><h1>Fullstack JONAS TAXI — Rejoins les Champions Tech</h1><p>Réseau, Logiciel, Développement. Gagne avec nous.</p></div></div>
+  <div class="slide active"><img src="https://images.unsplash.com/photo-1502920514313-52581002a659?w=900&q=80"><div class="slide-text"><h1>Mieux qu'un taxi — <b>Super App tout-en-un au Bénin</b></h1><p>Godomey • Cotonou • Calavi • Ouidah • Porto-Novo</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80"><div class="slide-text"><h1>Zem Moto - Rapide, même aux heures de pointe</h1><p>Godomey → Cotonou en 15 min. À partir de 500 FCFA.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=900&q=80"><div class="slide-text"><h1>Tricycle - Couvert, pour toute la famille</h1><p>À l'abri du soleil et de la pluie. À partir de 1000 FCFA.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?w=900&q=80"><div class="slide-text"><h1>Livraison & Coursier - On livre pour toi</h1><p>Colis, nourriture, documents. On vient chercher, on livre.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80"><div class="slide-text"><h1>Restauration - Commande, on te livre chaud</h1><p>Poulet, riz, pizza, jus. À ta porte à Godomey.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?w=900&q=80"><div class="slide-text"><h1>Gaz - Bouteille livrée à ta porte</h1><p>Plus besoin de porter. On te livre en 30 min.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&q=80"><div class="slide-text"><h1>Voyagez en sécurité - SOS, partage, 24/7</h1><p>Tes proches suivent ton trajet. Chauffeurs vérifiés.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=80"><div class="slide-text"><h1>JONAS TAXI, c'est le Bénin - Cotonou, Godomey, Calavi</h1><p>Notre mission : faire sourire le Bénin.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80"><div class="slide-text"><h1>Taxi Voiture climatisée avec chauffeur vérifié</h1><p>Confort, sécurité, prix fixe. Pas de négociation.</p></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1517732306141-e8f829eb9bf6?w=900&q=80"><div class="slide-text"><h1>Flotte JONAS TAXI - Rejoins les Champions</h1><p>Taxi, Zem, Tricycle. Gagne de l'argent avec nous.</p></div></div>
   <div class="dots" id="dots"></div>
 </div>
 <div class="cta" onclick="commander()">COMMANDER MAINTENANT - <span>Prix fixe, pas de négociation</span></div>
-<div class="tabs"><button onclick="showTab('bienvenue',this)">1 PILOTE BIENVENUE</button><button class="active" onclick="showTab('client',this)">2 PILOTE CLIENTS</button><button onclick="showTab('chauffeur',this)">3 PILOTE CHAUFFEURS / ZEMS</button><button onclick="showTab('marchand',this)">4 PILOTE MARCHANDS</button><button onclick="showTab('gestionnaire',this)">5 PILOTE GESTIONNAIRES</button></div>
-<div class="pad hidden" id="tab-bienvenue">
-  <h2 class="center">👋 Bienvenue chez JONAS TAXI</h2>
-  <div class="card" style="text-align:center"><h3>1 PILOTE BIENVENUE</h3><p>Bienvenue dans la Super App n°1 au Bénin.<br>Transport, livraison, achats et paiements.<br><br><b>Godomey • Cotonou • Calavi • Ouidah • Porto-Novo</b></p><button class="btn btn-turq" onclick="showTab('client',document.querySelectorAll('.tabs button')[1])">Aller à 2 PILOTE CLIENTS →</button><button class="btn btn-black" onclick="commander()">Commander maintenant</button></div>
-  <div class="card"><h3>🎯 Notre mission</h3><p>Faire sourire le Bénin. Prix fixe, chauffeurs vérifiés, assistance 24/7.</p></div>
-</div>
+<div class="tabs"><button class="active" onclick="showTab('client',this)">Clients</button><button onclick="showTab('chauffeur',this)">Chauffeurs</button><button onclick="showTab('marchand',this)">Marchands</button></div>
 <div class="pad" id="tab-client">
   <h2 class="center">Pourquoi JONAS TAXI est meilleur qu'un taxi</h2>
   <div class="card"><div style="font-size:48px">📱</div><h3>Réservez vos trajets en ligne</h3><p>Plus besoin d'appeler ou d'héler un taxi. Vous commandez depuis votre téléphone.</p></div>
@@ -122,12 +117,6 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
   <h2>Devenir Marchand</h2><p class="desc">Restaurant, boutique, station de gaz ? Vendez sur JONAS TAXI.</p>
   <input placeholder="Nom de votre boutique"><input placeholder="Votre WhatsApp"><button class="btn btn-turq" onclick="alert('Merci ! On va vous contacter.')">Devenir Marchand</button>
 </div>
-<div class="pad hidden" id="tab-gestionnaire">
-  <h2>5 PILOTE GESTIONNAIRES</h2><p class="desc">Gérez JONAS TAXI à Godomey. Support, flotte, marchands.</p>
-  <input id="ge-nom" placeholder="Votre nom complet"><input id="ge-tel" placeholder="Votre WhatsApp ex: +229 96 00 00 00"><select id="ge-role"><option>Support Clients</option><option>Flotte / Chauffeurs</option><option>Marchands</option><option>Général</option></select>
-  <button class="btn btn-turq" onclick="alert('Merci ! Demande gestionnaire envoyée. On va vous contacter.')">Demander accès Gestionnaire</button>
-  <div class="card"><h3>Que fait un Gestionnaire ?</h3><p>• Valide les chauffeurs<br>• Aide les clients sur WhatsApp<br>• Suit les courses et les marchands<br>• Gère Godomey, Cotonou, Calavi</p></div>
-</div>
 <div class="pad"><div class="card" style="background:#0B1D3A;color:#fff;text-align:center;border:none"><h3 style="color:#00E5C0">Téléchargez l'app JONAS TAXI</h3><p style="color:#fff;opacity:.85">Bientôt sur Google Play et App Store. Pour l'instant, le site web marche pareil.</p><button class="btn" style="background:#fff;color:#111" onclick="commander()">Google Play</button><button class="btn" style="background:#fff;color:#111" onclick="commander()">App Store</button><button class="btn btn-green" onclick="commander()">Commander sur WhatsApp</button></div></div>
 <div class="footer">
   <div class="logo" style="color:#fff">JONAS<span>TAXI</span></div>
@@ -151,7 +140,7 @@ label{font-weight:800;font-size:13px;color:#0B1D3A;text-transform:uppercase;lett
 <div class="bottom-nav">
   <button class="active" onclick="showTab('client',this);window.scrollTo(0,0)"><span>🏠</span>Accueil</button>
   <button onclick="commander()"><span>🚖</span>Commander</button>
-  <button onclick="showTab('chauffeur',document.querySelectorAll('.tabs button')[2])"><span>🛵</span>Chauffeur</button>
+  <button onclick="showTab('chauffeur',document.querySelectorAll('.tabs button')[1])"><span>🛵</span>Chauffeur</button>
   <button onclick="alert('Mon profil JONAS TAXI - Bientôt : historique, points JonasWin')"><span>👤</span>Profil</button>
 </div>
 <script>
@@ -163,7 +152,7 @@ function nextSlide(){goSlide((current+1)%slides.length)}function prevSlide(){goS
 setInterval(nextSlide,4000);
 let touchX=0;document.getElementById('heroSlider').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX});
 document.getElementById('heroSlider').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(dx<-50)nextSlide();if(dx>50)prevSlide();});
-function showTab(n,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.getElementById('tab-bienvenue').classList.toggle('hidden',n!=='bienvenue');document.getElementById('tab-client').classList.toggle('hidden',n!=='client');document.getElementById('tab-chauffeur').classList.toggle('hidden',n!=='chauffeur');document.getElementById('tab-marchand').classList.toggle('hidden',n!=='marchand');document.getElementById('tab-gestionnaire').classList.toggle('hidden',n!=='gestionnaire');window.scrollTo({top:380,behavior:'smooth'});}
+function showTab(n,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.getElementById('tab-client').classList.toggle('hidden',n!=='client');document.getElementById('tab-chauffeur').classList.toggle('hidden',n!=='chauffeur');document.getElementById('tab-marchand').classList.toggle('hidden',n!=='marchand');window.scrollTo({top:380,behavior:'smooth'});}
 function choisir(t){document.getElementById('type').value=t==='Zem'?'500':t==='Tricycle'?'1000':'2000';calculer();window.scrollTo({top:800,behavior:'smooth'});}
 function calculer(){const base=parseInt(document.getElementById('type').value);const d=document.getElementById('depart').value;const a=document.getElementById('arrivee').value;let prix=base+(d===a?0:1000);if((d==='Godomey'&&a==='Cotonou Centre')||(d==='Cotonou Centre'&&a==='Godomey'))prix=base+1500;document.getElementById('prix').innerText=prix+' FCFA';}
 document.getElementById('depart').addEventListener('change',calculer);document.getElementById('arrivee').addEventListener('change',calculer);document.getElementById('type').addEventListener('change',calculer);
