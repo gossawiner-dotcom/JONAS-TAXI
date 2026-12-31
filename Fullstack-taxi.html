@@ -18,7 +18,6 @@ header{background:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px
 .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,29,58,.85),transparent 60%)}
 .cover-text{position:absolute;bottom:14px;left:14px;right:14px;color:#fff;z-index:5}.cover-text h1{font-size:25px;line-height:1.2}.cover-text p{font-size:13px;opacity:.95;margin-top:4px}
 .cover-dots{position:absolute;bottom:8px;right:14px;display:flex;gap:6px;z-index:6}.cover-dot{width:8px;height:8px;border-radius:20px;background:rgba(255,255,255,.6)}.cover-dot.active{background:#00E5C0;width:24px}
-.cover-btn{position:absolute;top:10px;right:10px;z-index:7;background:rgba(255,255,255,.95);border:none;padding:8px 12px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
 .btn{padding:11px 14px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}.btn-blue{background:#1877F2;color:#fff}.btn-grey{background:#E4E6EB}.btn-turq{background:#00C2A8}.btn-green{background:#25D366;color:#fff}.btn-black{background:#0B1D3A;color:#fff}
 .layout{max-width:900px;margin:14px auto;padding:0 10px}
 .card{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -40,27 +39,22 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 
 <header><div class="logo">JONAS<span>TAXI</span></div><div class="search"><input placeholder="🔍 Rechercher sur JONAS TAXI"></div><div class="circle" onclick="showPilote('chef')">J</div><div class="circle" onclick="window.location.href='Bienvenue-taxi.html'">+</div></header>
 
+<!-- COUVERTURE PHOTOS + VIDEOS - 30s - SANS COMPTEUR, SANS BOUTON -->
 <div class="cover" id="cover">
   <div id="coverSlides"></div>
-  <button class="cover-btn" onclick="showPilote('chef');document.getElementById('panel-couverture').scrollIntoView({behavior:'smooth'})">📸 Changer couverture</button>
   <div class="cover-text"><h1 id="coverTitle">JONAS TAXI - Fullstack Chef</h1><p id="coverSub">🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9</p></div>
   <div class="cover-dots" id="coverDots"></div>
 </div>
 
 <div class="layout">
 
-<!-- ================= CHEF ================= -->
 <div id="pilote-chef">
 <div class="card"><b>🔥 Fullstack = Chef</b><p style="font-size:14px;color:#65676B;margin-top:6px;line-height:1.5">Tu changes ici une fois, les 4 Pilotes obéissent.</p><div class="kpi"><div>Courses<br><b>128</b></div><div>En ligne<br><b>42</b></div><div>Clients<br><b>1 240</b></div><div>Marchands<br><b>86</b></div></div></div>
 
-<!-- ✅ COUVERTURE - SANS LIEN, COMME LES PHOTOS -->
 <div class="card" id="panel-couverture"><b>🖼️🎥 COUVERTURE - Mets TES photos & vidéos</b>
-<p style="font-size:13px;color:#65676B;margin:6px 0">Pas de lien. Tu choisis dans ton téléphone, comme pour une photo. La couverture défile toute seule : photo → vidéo → photo → vidéo.</p>
-
-<!-- Fichiers cachés -->
+<p style="font-size:13px;color:#65676B;margin:6px 0">Pas de lien. Tu choisis dans ton téléphone. La couverture change toute seule toutes les <b>30 secondes</b> : photo → vidéo → photo → vidéo.</p>
 <input type="file" id="coverPhotoFile" accept="image/*" style="display:none" onchange="addCoverFile(this,'image')">
 <input type="file" id="coverVideoFile" accept="video/*" style="display:none" onchange="addCoverFile(this,'video')">
-
 <div class="bigfile">
 <button class="btn btn-black" onclick="document.getElementById('coverPhotoFile').click()">📸<br>Choisir une PHOTO</button>
 <button class="btn btn-turq" onclick="document.getElementById('coverVideoFile').click()">🎥<br>Choisir une VIDÉO</button>
@@ -72,18 +66,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 </div>
 
 <div class="card"><input id="newPostText" placeholder="Quoi de neuf, Jonas ? Commande pour tous les Pilotes..."><button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="publier()">Publier sur tous les Pilotes →</button><p id="publishMsg" style="text-align:center;color:#00C2A8;font-weight:800;font-size:13px;margin-top:6px"></p></div>
-
-<div class="card"><b>📸 COMMANDER LES IMAGES - Chef</b><p style="font-size:13px;color:#65676B">Aussi sans lien : choisis depuis ton téléphone.</p><input type="file" id="imgFile1" accept="image/*" style="display:none" onchange="showMini(this,'mini1')"><button class="btn btn-black" style="width:100%" onclick="document.getElementById('imgFile1').click()">📸 Choisir Image 1 - Accueil</button><div class="mini" id="mini1"></div><button class="btn btn-black" style="width:100%;margin-top:8px" onclick="alert('✅ Image enregistrée !')">💾 Enregistrer Images</button></div>
-
+<div class="card"><b>📸 COMMANDER LES IMAGES - Chef</b><input type="file" id="imgFile1" accept="image/*" style="display:none" onchange="showMini(this,'mini1')"><button class="btn btn-black" style="width:100%" onclick="document.getElementById('imgFile1').click()">📸 Choisir Image 1 - Accueil</button><div class="mini" id="mini1"></div><button class="btn btn-black" style="width:100%;margin-top:8px" onclick="alert('✅ Image enregistrée !')">💾 Enregistrer Images</button></div>
 <div class="card"><b>✍️ COMMANDER TEXTES & PRIX</b><label>Prix Zem</label><input type="number" value="500"><label>Prix Tricycle</label><input type="number" value="1000"><label>Prix Taxi</label><input type="number" value="2000"><button class="btn btn-black" style="width:100%" onclick="alert('✅ Textes & Prix enregistrés !')">💾 Enregistrer Textes & Prix</button></div>
-
-<!-- ✅ VIDEOS AUSSI SANS LIEN -->
 <div class="card"><b>🎥 COMMANDER VIDÉOS - Sans lien</b><p style="font-size:13px;color:#65676B">Comme les photos : tu choisis ta vidéo dans ton téléphone.</p><input type="file" id="videoFile1" accept="video/*" style="display:none" onchange="showMini(this,'miniV1')"><button class="btn btn-black" style="width:100%" onclick="document.getElementById('videoFile1').click()">🎥 Choisir Vidéo 1</button><div class="mini" id="miniV1"></div><input type="file" id="videoFile2" accept="video/*" style="display:none" onchange="showMini(this,'miniV2')"><button class="btn btn-black" style="width:100%;margin-top:8px" onclick="document.getElementById('videoFile2').click()">🎥 Choisir Vidéo 2</button><div class="mini" id="miniV2"></div><button class="btn btn-black" style="width:100%;margin-top:8px" onclick="alert('✅ Vidéos enregistrées !')">💾 Enregistrer Vidéos</button></div>
-
 <div class="card"><b>📁 COMMANDER FICHIERS</b><input placeholder="Ex: Koffi - Zem - Godomey - 96 00 00 00"><button class="btn btn-turq" style="width:100%" onclick="alert('Chauffeur ajouté !')">+ Ajouter Chauffeur</button><input placeholder="Ex: Mama Poulet - Godomey" style="margin-top:8px"><button class="btn btn-turq" style="width:100%" onclick="alert('Marchand ajouté !')">+ Ajouter Marchand</button></div>
 </div>
 
-<!-- ================= 1 - CLIENTS ================= -->
 <div id="pilote-clients" class="hidden">
 <div class="card"><b>ℹ️ À propos Clients</b><p style="font-size:14px;line-height:1.7;margin-top:6px">📍 Godomey, Face Marché de Godomey<br>📞 +229 00 00 00 00 • 💬 WhatsApp 24h/24<br>🕐 Ouvert 24h/24 • 💰 Zem 500F • Tricycle 1000F • Taxi 2000F</p></div>
 <div class="card"><b>⭐ Avis Clients - 4.9 / 5</b><p style="font-size:14px;margin-top:6px">⭐⭐⭐⭐⭐ <b>Aïcha - Calavi</b> “Rapide, prix fixe, chauffeur poli.”<br><br>⭐⭐⭐⭐⭐ <b>Jean - Cotonou</b> “Zem arrivé en 5 min. Top !”</p></div>
@@ -91,7 +79,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 <div class="card"><b>🚖 Commander une course</b><label>Où êtes-vous ?</label><select id="depart"><option>Godomey</option><option>Cotonou Centre</option><option>Calavi</option><option>Akassato</option><option>Fidjrossè</option><option>Aéroport Cotonou</option></select><label>Où allez-vous ?</label><select id="arrivee"><option>Cotonou Centre</option><option>Godomey</option><option>Calavi</option><option>Akassato</option></select><label>Véhicule</label><select id="type"><option value="500">Zem - 500 FCFA</option><option value="1000">Tricycle - 1000 FCFA</option><option value="2000">Taxi Voiture - 2000 FCFA</option></select><div class="prixbox">Prix : <span id="prix">2000 FCFA</span></div><button class="btn btn-turq" style="width:100%;margin-top:8px" onclick="commander()">Commander sur WhatsApp</button><button class="btn" style="width:100%;background:#FEF2F2;color:#DC2626;margin-top:8px" onclick="alert('SOS JONAS TAXI : Support prévenu')">🆘 BOUTON SOS - URGENCE</button></div>
 </div>
 
-<!-- ================= 2 - CHAUFFEURS ================= -->
 <div id="pilote-chauffeurs" class="hidden">
 <div class="card"><b>💰 Mes Gains - Semaine</b><div class="gain" style="margin-top:8px">Courses : <b>18</b><br>Gains : <span>45 000 FCFA</span><br><small>Bonus JonasWin : +5 000 FCFA</small></div><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="alert('Demande de paiement envoyée')">💸 Demander Paiement</button></div>
 <div class="card"><b>🔔 Nouvelle course disponible !</b><p style="margin-top:8px;line-height:1.6">📍 Godomey → Cotonou Centre<br>🚖 Zem • Prix : <b>2000 FCFA</b> • Client à 2 min</p><button class="btn btn-green" style="width:100%" onclick="alert('Course acceptée ! Appelle le client.')">✅ Accepter la course</button></div>
@@ -100,7 +87,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 <div class="card"><b>🟢 En ligne - 42</b><p style="font-size:14px;line-height:1.8">🟢 Koffi - Zem - Godomey<br>🟢 Aïcha - Tricycle - Calavi<br>🟢 Jean - Taxi - Cotonou</p></div>
 </div>
 
-<!-- ================= 3 - MARCHANDS ================= -->
 <div id="pilote-marchands" class="hidden">
 <div class="card"><b>➕ Ajouter ma boutique</b><input placeholder="Nom boutique - Ex: Mama Poulet"><input placeholder="Quartier - Ex: Godomey"><select><option>Restauration</option><option>Épicerie</option><option>Pharmacie</option><option>Gaz</option><option>Autre</option></select><button class="btn btn-turq" style="width:100%" onclick="alert('Boutique envoyée ! Validation en 24h.')">✅ Envoyer ma boutique</button></div>
 <div class="card"><b>📦 Mes Commandes</b><p style="font-size:14px;line-height:1.8;margin-top:6px">🟢 En cours : <b>3</b><br>✅ Livrées aujourd'hui : <b>12</b><br>💰 Ventes aujourd'hui : <b>68 500 FCFA</b></p></div>
@@ -110,7 +96,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 </div>
 </div>
 
-<!-- ================= 4 - GESTIONNAIRES ================= -->
 <div id="pilote-gestion" class="hidden">
 <div class="card"><b>📊 Dashboard Gestionnaire</b><p style="margin-top:6px">💰 Revenus du jour : <b>256 000 FCFA</b> • 🟢 42 chauffeurs en ligne • 🔔 3 alertes</p><div class="kpi"><div>Courses<br><b>128</b></div><div>Chauffeurs<br><b>42 / 65</b></div><div>Clients<br><b>1 240</b></div><div>Marchands<br><b>86</b></div></div></div>
 <div class="card"><b>📋 Contrôle en direct</b><table><tr><th>Chauffeur</th><th>Zone</th><th>Statut</th></tr><tr><td>Koffi - Zem</td><td>Godomey</td><td>🟢 En course</td></tr><tr><td>Aïcha - Tricycle</td><td>Calavi</td><td>🟢 Libre</td></tr><tr><td>Jean - Taxi</td><td>Cotonou</td><td>🟡 Pause</td></tr></table><button class="btn btn-blue" onclick="alert('Message envoyé aux chauffeurs')">📩 Envoyer message à tous</button></div>
@@ -129,7 +114,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 </div>
 
 <script>
-// ✅ COUVERTURE - PHOTOS + VIDEOS SANS LIEN, COMME LES PHOTOS
 let defaultCover=[
 {type:'image',src:'https://images.unsplash.com/photo-1502920514313-52581002a659?w=1200&q=80'},
 {type:'video',src:'https://cdn.coverr.co/videos/coverr-driving-through-the-city-at-night-1584/1080p.mp4'},
@@ -144,38 +128,29 @@ if(coverItems.length===0){box.innerHTML='<div class="cover-media active" style="
 coverItems.forEach((it,i)=>{
 const d=document.createElement('div');d.className='cover-media'+(i===coverIndex?' active':'');
 if(it.type==='video'){d.innerHTML=`<video src="${it.src}" muted autoplay loop playsinline></video>`;}else{d.innerHTML=`<img src="${it.src}">`;}
-d.onclick=()=>{coverIndex=i;renderCover();};box.appendChild(d);
-const dot=document.createElement('div');dot.className='cover-dot'+(i===coverIndex?' active':'');dot.onclick=()=>{coverIndex=i;renderCover();};dots.appendChild(dot);
+d.onclick=()=>{coverIndex=i;renderCover();restartCoverTimer();};box.appendChild(d);
+const dot=document.createElement('div');dot.className='cover-dot'+(i===coverIndex?' active':'');dot.onclick=()=>{coverIndex=i;renderCover();restartCoverTimer();};dots.appendChild(dot);
 if(it.type==='video'){list.innerHTML+=`<video src="${it.src}" muted></video>`;}else{list.innerHTML+=`<img src="${it.src}">`;}
 });
 }
-function nextCover(){if(!coverItems.length)return;coverIndex=(coverIndex+1)%coverItems.length;renderCover();}
-function startCover(){clearInterval(coverTimer);coverTimer=setInterval(nextCover,4000);}
-// ✅ ICI : ON LIT LE FICHIER COMME UNE PHOTO, PAS DE LIEN
+function nextCover(){if(!coverItems.length)return;coverIndex=(coverIndex+1)%coverItems.length;renderCover();restartCoverTimer();}
+function restartCoverTimer(){clearInterval(coverTimer);coverTimer=setInterval(nextCover,30000);}
+function startCover(){restartCoverTimer();}
 function addCoverFile(input,type){
 const f=input.files[0];if(!f)return;
 const reader=new FileReader();
-reader.onload=function(e){
-coverItems.push({type:type,src:e.target.result});
-coverIndex=coverItems.length-1;renderCover();startCover();
-alert(type==='video'?'✅ Vidéo ajoutée à la couverture !':'✅ Photo ajoutée à la couverture !');
-};
-reader.readAsDataURL(f);
-input.value='';
+reader.onload=function(e){coverItems.push({type:type,src:e.target.result});coverIndex=coverItems.length-1;renderCover();restartCoverTimer();alert(type==='video'?'✅ Vidéo ajoutée ! Elle restera 30s.':'✅ Photo ajoutée ! Elle restera 30s.');};
+reader.readAsDataURL(f);input.value='';
 }
 function showMini(input,id){
 const f=input.files[0];if(!f)return;
 const reader=new FileReader();
-reader.onload=function(e){
-const box=document.getElementById(id);
-if(f.type.startsWith('video')){box.innerHTML=`<video src="${e.target.result}" controls muted style="width:100%;height:120px;border-radius:10px"></video>`;}else{box.innerHTML=`<img src="${e.target.result}" style="width:100%;height:120px;object-fit:cover;border-radius:10px">`;}
-};
+reader.onload=function(e){const box=document.getElementById(id);if(f.type.startsWith('video')){box.innerHTML=`<video src="${e.target.result}" controls muted style="width:100%;height:120px;border-radius:10px"></video>`;}else{box.innerHTML=`<img src="${e.target.result}" style="width:100%;height:120px;object-fit:cover;border-radius:10px">`;}};
 reader.readAsDataURL(f);
 }
-function resetCover(){coverItems=[...defaultCover];coverIndex=0;renderCover();startCover();alert('✅ Couverture remise à zéro');}
+function resetCover(){coverItems=[...defaultCover];coverIndex=0;renderCover();restartCoverTimer();alert('✅ Couverture remise à zéro');}
 function clearCover(){coverItems=[];coverIndex=0;renderCover();alert('✅ Couverture effacée. Ajoute tes photos / vidéos.');}
 renderCover();startCover();
-// ✅ PILOTES
 const infos={
 chef:{t:'JONAS TAXI - Fullstack Chef',s:'🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9'},
 clients:{t:'JONAS TAXI - Pilote Clients',s:'🧑 Page Clients • 1 240 abonnés • ⭐ 4.9 • Prix fixe'},
@@ -189,7 +164,7 @@ function calculer(){const b=parseInt(document.getElementById('type').value),d=do
 document.getElementById('depart').addEventListener('change',calculer);document.getElementById('arrivee').addEventListener('change',calculer);document.getElementById('type').addEventListener('change',calculer);
 function commander(){const d=document.getElementById('depart').value,a=document.getElementById('arrivee').value,t=document.getElementById('type').options[document.getElementById('type').selectedIndex].text,p=document.getElementById('prix').innerText;window.open('https://wa.me/22900000000?text='+encodeURIComponent('Bonjour JONAS TAXI, je veux une course.\nDe: '+d+'\nA: '+a+'\nVehicule: '+t+'\nPrix: '+p),'_blank');}
 calculer();
-let tx=0;document.getElementById('cover').addEventListener('touchstart',e=>tx=e.touches[0].clientX);document.getElementById('cover').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-50)nextCover();if(dx>50){coverIndex=(coverIndex-1+coverItems.length)%coverItems.length;renderCover();}});
+let tx=0;document.getElementById('cover').addEventListener('touchstart',e=>tx=e.touches[0].clientX);document.getElementById('cover').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(dx<-50)nextCover();if(dx>50){coverIndex=(coverIndex-1+coverItems.length)%coverItems.length;renderCover();restartCoverTimer();}});
 </script>
 </body>
 </html>
