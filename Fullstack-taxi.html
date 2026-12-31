@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JONAS TAXI - Les 4 Pilotes en 1 Page Pro</title>
+<title>JONAS TAXI - Les 4 Pilotes en 1 Page</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#F0F2F5;color:#050505;padding-bottom:80px}
@@ -11,12 +11,9 @@ header{background:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px
 .logo{font-size:26px;font-weight:900;color:#0B1D3A;white-space:nowrap}.logo span{background:linear-gradient(135deg,#00C2A8,#00E5C0);padding:1px 8px;border-radius:8px}
 .search{flex:1;background:#F0F2F5;border-radius:25px;padding:9px 12px}.search input{border:none;background:transparent;outline:none;width:100%}
 .circle{width:40px;height:40px;border-radius:50%;background:#E4E6EB;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;font-weight:800;flex-shrink:0}
-.cover{height:190px;background:linear-gradient(135deg,#0B1D3A,#1877F2,#00C2A8);color:#fff;display:flex;align-items:flex-end;padding:14px}.cover h1{font-size:26px}.cover p{font-size:13px;opacity:.92}
-.profile{display:flex;gap:12px;align-items:center;background:#fff;padding:12px;flex-wrap:wrap}.avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#00C2A8,#0B1D3A);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;border:4px solid #fff;margin-top:-40px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+/* COUVERTURE SEULE - SANS PROFIL, SANS ONGLETS */
+.cover{height:160px;background:linear-gradient(135deg,#0B1D3A,#1877F2,#00C2A8);color:#fff;display:flex;align-items:flex-end;padding:14px}.cover h1{font-size:25px;line-height:1.2}.cover p{font-size:13px;opacity:.92;margin-top:4px}
 .btn{padding:11px 14px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}.btn-blue{background:#1877F2;color:#fff}.btn-grey{background:#E4E6EB}.btn-turq{background:#00C2A8}.btn-green{background:#25D366;color:#fff}.btn-black{background:#0B1D3A;color:#fff}
-.tabs{display:flex;gap:4px;background:#fff;padding:6px 8px;overflow-x:auto;border-top:1px solid #ddd;position:sticky;top:57px;z-index:90}
-.tabs button{border:none;background:#E7F3FF;color:#1877F2;border-radius:20px;padding:9px 14px;margin:2px;font-weight:800;white-space:nowrap;cursor:pointer;font-size:13px}.tabs button.active{background:#1877F2;color:#fff}
-.tabs button.home{background:#0B1D3A;color:#fff}
 .layout{max-width:900px;margin:14px auto;padding:0 10px}
 .card{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 input,select,textarea{width:100%;padding:13px;border:1.5px solid #E2E8F0;border-radius:12px;margin:7px 0;font-size:15px;background:#F0F2F5;outline:none}
@@ -37,17 +34,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 
 <header><div class="logo">JONAS<span>TAXI</span></div><div class="search"><input placeholder="🔍 Rechercher sur JONAS TAXI"></div><div class="circle" onclick="showPilote('chef')">J</div><div class="circle" onclick="window.location.href='Bienvenue-taxi.html'">+</div></header>
 
+<!-- ✅ COUVERTURE SEULE : PLUS DE PROFIL, PLUS DE +PUBLIER, PLUS DE COMMANDER, PLUS D'ONGLETS EN HAUT -->
 <div class="cover"><div><h1 id="coverTitle">JONAS TAXI - Fullstack Chef</h1><p id="coverSub">🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9</p></div></div>
-<div class="profile"><div class="avatar" id="profileAvatar">J</div><div style="flex:1"><b style="font-size:20px" id="profileName">JONAS TAXI - Fullstack</b><br><small style="color:#65676B" id="profileDesc">Page • Patron : Jonas Gossa • Tu commandes, les 4 sites obéissent</small></div><button class="btn btn-blue" onclick="showPilote('chef')">+ Publier</button> <button class="btn btn-turq" onclick="commander()">🚖 Commander</button></div>
-
-<!-- ✅ LES 4 PILOTES EN HAUT - 1 SEUL CODE -->
-<div class="tabs">
-<button class="home" id="tab-chef" onclick="showPilote('chef')">🏠 Chef Fullstack</button>
-<button id="tab-clients" onclick="showPilote('clients')">🧑 Pilote Clients</button>
-<button id="tab-chauffeurs" onclick="showPilote('chauffeurs')">🛵 Pilote Chauffeurs / Zems</button>
-<button id="tab-marchands" onclick="showPilote('marchands')">🛍️ Pilote Marchands et Autre</button>
-<button id="tab-gestion" onclick="showPilote('gestion')">⚙️ Pilote Gestionnaires</button>
-</div>
 
 <div class="layout">
 
@@ -106,7 +94,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 </div>
 <div style="background:#0B1D3A;color:#fff;text-align:center;padding:16px;font-size:13px">© JONAS TAXI 2026 • Les 4 Pilotes en 1 Page • Godomey, Bénin</div>
 
-<!-- ✅ MENU DU BAS - 4 PILOTES EN 1 CODE -->
+<!-- ✅ SEUL MENU QUI RESTE : EN BAS -->
 <div class="bottom-nav">
 <button id="nav-chef" class="active" onclick="showPilote('chef')"><span>🏠</span>Chef</button>
 <button id="nav-clients" onclick="showPilote('clients')"><span>🧑</span>Pilote Clients</button>
@@ -117,26 +105,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 
 <script>
 const infos={
-chef:{t:'JONAS TAXI - Fullstack Chef',s:'🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9',d:'Page • Patron : Jonas Gossa • Tu commandes, les 4 sites obéissent',a:'J'},
-clients:{t:'JONAS TAXI - Pilote Clients',s:'🧑 Page Clients • 1 240 abonnés • ⭐ 4.9 • Prix fixe',d:'Page • Service transport • Zem 500F • Tricycle 1000F • Taxi 2000F',a:'🧑'},
-chauffeurs:{t:'JONAS TAXI - Pilote Chauffeurs / Zems',s:'🛵 Groupe Privé • 42 en ligne • Gagne chaque jour',d:'Groupe • Paiement chaque semaine • Bonus JonasWin',a:'🛵'},
-marchands:{t:'JONAS TAXI - Pilote Marchands et Autre',s:'🛍️ Marketplace • 86 boutiques • Livraison 30 min',d:'Page • Vends plus • Livraison par nos Zems',a:'🛍️'},
-gestion:{t:'JONAS TAXI - Pilote Gestionnaires',s:'⚙️ Dashboard • 128 courses aujourd\'hui • 256 000 FCFA',d:'Dashboard • Contrôle en direct • SOS • Validation',a:'⚙️'}
+chef:{t:'JONAS TAXI - Fullstack Chef',s:'🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9'},
+clients:{t:'JONAS TAXI - Pilote Clients',s:'🧑 Page Clients • 1 240 abonnés • ⭐ 4.9 • Prix fixe'},
+chauffeurs:{t:'JONAS TAXI - Pilote Chauffeurs / Zems',s:'🛵 Groupe Privé • 42 en ligne • Gagne chaque jour'},
+marchands:{t:'JONAS TAXI - Pilote Marchands et Autre',s:'🛍️ Marketplace • 86 boutiques • Livraison 30 min'},
+gestion:{t:'JONAS TAXI - Pilote Gestionnaires',s:'⚙️ Dashboard • 128 courses aujourd\'hui • 256 000 FCFA'}
 };
 function showPilote(n){
 ['chef','clients','chauffeurs','marchands','gestion'].forEach(k=>{
 document.getElementById('pilote-'+k).classList.add('hidden');
-document.getElementById('tab-'+k).classList.remove('active');
 document.getElementById('nav-'+k).classList.remove('active');
 });
 document.getElementById('pilote-'+n).classList.remove('hidden');
-document.getElementById('tab-'+n).classList.add('active');
 document.getElementById('nav-'+n).classList.add('active');
 document.getElementById('coverTitle').innerText=infos[n].t;
 document.getElementById('coverSub').innerText=infos[n].s;
-document.getElementById('profileName').innerText=infos[n].t;
-document.getElementById('profileDesc').innerText=infos[n].d;
-document.getElementById('profileAvatar').innerText=infos[n].a;
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function publier(){const t=document.getElementById('newPostText').value||'Nouvelle publication JONAS TAXI';document.getElementById('publishMsg').innerText='✅ Publié sur les 4 Pilotes : '+t;}
