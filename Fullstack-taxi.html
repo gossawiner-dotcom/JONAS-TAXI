@@ -39,7 +39,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 
 <header><div class="logo">JONAS<span>TAXI</span></div><div class="search"><input placeholder="🔍 Rechercher sur JONAS TAXI"></div><div class="circle" onclick="showPilote('chef')">J</div><div class="circle" onclick="window.location.href='Bienvenue-taxi.html'">+</div></header>
 
-<!-- COUVERTURE PHOTOS + VIDEOS - 30s - SANS COMPTEUR, SANS BOUTON -->
 <div class="cover" id="cover">
   <div id="coverSlides"></div>
   <div class="cover-text"><h1 id="coverTitle">JONAS TAXI - Fullstack Chef</h1><p id="coverSub">🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9</p></div>
@@ -52,12 +51,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;
 <div class="card"><b>🔥 Fullstack = Chef</b><p style="font-size:14px;color:#65676B;margin-top:6px;line-height:1.5">Tu changes ici une fois, les 4 Pilotes obéissent.</p><div class="kpi"><div>Courses<br><b>128</b></div><div>En ligne<br><b>42</b></div><div>Clients<br><b>1 240</b></div><div>Marchands<br><b>86</b></div></div></div>
 
 <div class="card" id="panel-couverture"><b>🖼️🎥 COUVERTURE - Mets TES photos & vidéos</b>
-<p style="font-size:13px;color:#65676B;margin:6px 0">Pas de lien. Tu choisis dans ton téléphone. La couverture change toute seule toutes les <b>30 secondes</b> : photo → vidéo → photo → vidéo.</p>
+<p style="font-size:13px;color:#65676B;margin:6px 0">Pas de lien. Tu choisis dans ton téléphone.<br>📸 <b>Photo = 5 secondes</b> &nbsp; • &nbsp; 🎥 <b>Vidéo = 30 secondes</b></p>
 <input type="file" id="coverPhotoFile" accept="image/*" style="display:none" onchange="addCoverFile(this,'image')">
 <input type="file" id="coverVideoFile" accept="video/*" style="display:none" onchange="addCoverFile(this,'video')">
 <div class="bigfile">
-<button class="btn btn-black" onclick="document.getElementById('coverPhotoFile').click()">📸<br>Choisir une PHOTO</button>
-<button class="btn btn-turq" onclick="document.getElementById('coverVideoFile').click()">🎥<br>Choisir une VIDÉO</button>
+<button class="btn btn-black" onclick="document.getElementById('coverPhotoFile').click()">📸<br>Choisir une PHOTO<br><small>5s</small></button>
+<button class="btn btn-turq" onclick="document.getElementById('coverVideoFile').click()">🎥<br>Choisir une VIDÉO<br><small>30s</small></button>
 </div>
 <p style="font-size:12px;color:#65676B;text-align:center;margin-top:6px">Clique → Galerie → Choisis ta photo ou ta vidéo → Ça apparaît en haut tout de suite.</p>
 <div class="mini" id="coverList"></div>
@@ -134,12 +133,18 @@ if(it.type==='video'){list.innerHTML+=`<video src="${it.src}" muted></video>`;}e
 });
 }
 function nextCover(){if(!coverItems.length)return;coverIndex=(coverIndex+1)%coverItems.length;renderCover();restartCoverTimer();}
-function restartCoverTimer(){clearInterval(coverTimer);coverTimer=setInterval(nextCover,30000);}
+// ✅ PHOTO = 5s (5000) / VIDEO = 30s (30000)
+function restartCoverTimer(){
+clearInterval(coverTimer);
+if(!coverItems.length)return;
+let duree = coverItems[coverIndex].type==='video' ? 30000 : 5000;
+coverTimer=setInterval(nextCover,duree);
+}
 function startCover(){restartCoverTimer();}
 function addCoverFile(input,type){
 const f=input.files[0];if(!f)return;
 const reader=new FileReader();
-reader.onload=function(e){coverItems.push({type:type,src:e.target.result});coverIndex=coverItems.length-1;renderCover();restartCoverTimer();alert(type==='video'?'✅ Vidéo ajoutée ! Elle restera 30s.':'✅ Photo ajoutée ! Elle restera 30s.');};
+reader.onload=function(e){coverItems.push({type:type,src:e.target.result});coverIndex=coverItems.length-1;renderCover();restartCoverTimer();alert(type==='video'?'✅ Vidéo ajoutée ! Elle restera 30s.':'✅ Photo ajoutée ! Elle restera 5s.');};
 reader.readAsDataURL(f);input.value='';
 }
 function showMini(input,id){
