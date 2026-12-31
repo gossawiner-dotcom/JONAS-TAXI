@@ -3,135 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JONAS TAXI - Fullstack | Page Facebook Pro</title>
+<title>JONAS TAXI - Les 4 Pilotes en 1 Page Pro</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#F0F2F5;color:#050505;padding-bottom:80px}
 header{background:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.12)}
 .logo{font-size:26px;font-weight:900;color:#0B1D3A;white-space:nowrap}.logo span{background:linear-gradient(135deg,#00C2A8,#00E5C0);padding:1px 8px;border-radius:8px}
-.search{flex:1;max-width:320px;background:#F0F2F5;border-radius:25px;padding:9px 12px}.search input{border:none;background:transparent;outline:none;width:100%;font-size:15px}
+.search{flex:1;background:#F0F2F5;border-radius:25px;padding:9px 12px}.search input{border:none;background:transparent;outline:none;width:100%}
 .circle{width:40px;height:40px;border-radius:50%;background:#E4E6EB;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;font-weight:800;flex-shrink:0}
-/* COVER PRO */
-.cover{height:200px;background:linear-gradient(135deg,#0B1D3A,#1877F2,#00C2A8);position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff}
-.cover h1{font-size:27px;line-height:1.2}.cover p{font-size:13px;opacity:.92;margin-top:4px}
-.cover .badge{display:inline-block;background:#00E5C0;color:#0B1D3A;font-size:12px;font-weight:900;padding:4px 10px;border-radius:20px;margin-top:8px}
-.profile{display:flex;gap:12px;align-items:center;background:#fff;padding:12px;flex-wrap:wrap}
-.avatar{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#00C2A8,#0B1D3A);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;border:4px solid #fff;margin-top:-42px;box-shadow:0 4px 12px rgba(0,0,0,.2);flex-shrink:0}
-.btn{padding:10px 14px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}.btn-blue{background:#1877F2;color:#fff}.btn-grey{background:#E4E6EB}.btn-turq{background:#00C2A8;color:#0B1D3A}.btn-green{background:#25D366;color:#fff}.btn-black{background:#0B1D3A;color:#fff}
-/* ONGLETS PILOTES EN HAUT - COMME FACEBOOK PRO */
-.tabs{display:flex;gap:4px;background:#fff;padding:0 10px;overflow-x:auto;border-top:1px solid #ddd;position:sticky;top:57px;z-index:90}
-.tabs button{border:none;background:none;padding:13px 12px;font-weight:800;color:#65676B;white-space:nowrap;cursor:pointer;font-size:14px}.tabs button.active{color:#1877F2;border-bottom:3px solid #1877F2}
-.tabs button.pilote{background:#E7F3FF;color:#1877F2;border-radius:20px;padding:8px 14px;margin:8px 2px;border-bottom:none}.tabs button.pilote.active{background:#1877F2;color:#fff}
-.layout{display:flex;gap:14px;max-width:1100px;margin:14px auto;padding:0 10px;align-items:flex-start}
-.left{width:310px;position:sticky;top:110px}.center{flex:1;min-width:0}.right{width:290px;position:sticky;top:110px}
+.cover{height:190px;background:linear-gradient(135deg,#0B1D3A,#1877F2,#00C2A8);color:#fff;display:flex;align-items:flex-end;padding:14px}.cover h1{font-size:26px}.cover p{font-size:13px;opacity:.92}
+.profile{display:flex;gap:12px;align-items:center;background:#fff;padding:12px;flex-wrap:wrap}.avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#00C2A8,#0B1D3A);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;border:4px solid #fff;margin-top:-40px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.btn{padding:11px 14px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}.btn-blue{background:#1877F2;color:#fff}.btn-grey{background:#E4E6EB}.btn-turq{background:#00C2A8}.btn-green{background:#25D366;color:#fff}.btn-black{background:#0B1D3A;color:#fff}
+.tabs{display:flex;gap:4px;background:#fff;padding:6px 8px;overflow-x:auto;border-top:1px solid #ddd;position:sticky;top:57px;z-index:90}
+.tabs button{border:none;background:#E7F3FF;color:#1877F2;border-radius:20px;padding:9px 14px;margin:2px;font-weight:800;white-space:nowrap;cursor:pointer;font-size:13px}.tabs button.active{background:#1877F2;color:#fff}
+.tabs button.home{background:#0B1D3A;color:#fff}
+.layout{max-width:900px;margin:14px auto;padding:0 10px}
 .card{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.story-row{display:flex;gap:8px;overflow-x:auto;padding:2px}.story{min-width:112px;height:190px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;flex-shrink:0;background:#0B1D3A}.story img{width:100%;height:100%;object-fit:cover}.story span{position:absolute;bottom:8px;left:8px;right:8px;color:#fff;font-size:12px;font-weight:700}.story .plus{position:absolute;top:8px;left:8px;width:34px;height:34px;background:#00C2A8;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#0B1D3A}
-.post-head{display:flex;gap:10px;align-items:center}.avatar2{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00C2A8,#0B1D3A);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid #E2E8F0;border-radius:12px;margin:7px 0;font-size:15px;outline:none;background:#F0F2F5}input:focus,textarea:focus{border-color:#00C2A8;background:#fff}
-.post-img{width:100%;border-radius:10px;margin-top:10px;max-height:400px;object-fit:cover}
-.actions{display:flex;justify-content:space-around;border-top:1px solid #E2E8F0;margin-top:10px;padding-top:8px}.actions button{border:none;background:none;font-weight:600;color:#65676B;cursor:pointer}
-label{font-weight:800;font-size:12px;text-transform:uppercase}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #E2E8F0;border-radius:12px;margin:7px 0;font-size:15px;background:#F0F2F5;outline:none}
 .prixbox{background:linear-gradient(135deg,#0B1D3A,#0E3A5E);color:#fff;border-radius:12px;padding:14px;text-align:center}.prixbox span{color:#00E5C0;font-size:24px;font-weight:900}
+.gain{background:linear-gradient(135deg,#0B1D3A,#0E3A5E);color:#fff;border-radius:12px;padding:14px;text-align:center}.gain span{color:#00E5C0;font-size:26px;font-weight:900}
+.post-img{width:100%;border-radius:10px;margin-top:10px;object-fit:cover}
+.actions{display:flex;justify-content:space-around;border-top:1px solid #E2E8F0;margin-top:10px;padding-top:8px}.actions button{border:none;background:none;font-weight:600;color:#65676B}
+.shop{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.shop img{width:70px;height:70px;border-radius:12px;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #eee;text-align:left}
 .hidden{display:none}
-.contact{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;cursor:pointer}.contact:hover{background:#E4E6EB}.dot{width:10px;height:10px;background:#31A24C;border-radius:50%;border:2px solid #fff;position:absolute;bottom:0;right:0}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.kpi div{background:#F0F2F5;border-radius:10px;padding:10px;text-align:center}.kpi b{font-size:20px;color:#0B1D3A}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;z-index:100}
-.bottom-nav button{border:none;background:none;font-size:11px;font-weight:700;color:#65676B;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}.bottom-nav button.active{color:#1877F2}.bottom-nav button span{font-size:22px}
-@media(max-width:1000px){.left,.right{display:none}.center{max-width:100%}}
+.bottom-nav button{border:none;background:none;font-size:11px;font-weight:700;color:#65676B;display:flex;flex-direction:column;align-items:center;flex:1}.bottom-nav button.active{color:#1877F2}.bottom-nav button span{font-size:22px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.kpi div{background:#F0F2F5;border-radius:10px;padding:10px;text-align:center}.kpi b{font-size:20px}
+.story-row{display:flex;gap:8px;overflow-x:auto}.story{min-width:110px;height:180px;border-radius:12px;overflow:hidden;position:relative;background:#0B1D3A}.story img{width:100%;height:100%;object-fit:cover}.story span{position:absolute;bottom:8px;left:8px;color:#fff;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
 
-<header><div class="logo">JONAS<span>TAXI</span></div><div class="search">🔍 <input id="searchInput" placeholder="Rechercher sur JONAS TAXI" oninput="filtrer()"></div><div class="circle" onclick="showPanel('fichiers')">J</div><div class="circle" onclick="window.location.href='Bienvenue-taxi.html'">+</div><div class="circle" onclick="alert('Messages JONAS TAXI - Bientôt')">💬</div></header>
+<header><div class="logo">JONAS<span>TAXI</span></div><div class="search"><input placeholder="🔍 Rechercher sur JONAS TAXI"></div><div class="circle" onclick="showPilote('chef')">J</div><div class="circle" onclick="window.location.href='Bienvenue-taxi.html'">+</div></header>
 
-<!-- COUVERTURE PRO -->
-<div class="cover"><div><h1>JONAS TAXI - Fullstack</h1><p>🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9 / 5</p><span class="badge">🔥 CHEF - Tu commandes, les 4 sites obéissent</span></div></div>
+<div class="cover"><div><h1 id="coverTitle">JONAS TAXI - Fullstack Chef</h1><p id="coverSub">🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9</p></div></div>
+<div class="profile"><div class="avatar" id="profileAvatar">J</div><div style="flex:1"><b style="font-size:20px" id="profileName">JONAS TAXI - Fullstack</b><br><small style="color:#65676B" id="profileDesc">Page • Patron : Jonas Gossa • Tu commandes, les 4 sites obéissent</small></div><button class="btn btn-blue" onclick="showPilote('chef')">+ Publier</button> <button class="btn btn-turq" onclick="commander()">🚖 Commander</button></div>
 
-<!-- PROFIL PRO -->
-<div class="profile"><div class="avatar">J</div><div style="flex:1;min-width:180px"><b style="font-size:21px">JONAS TAXI - Fullstack</b><br><small style="color:#65676B">Page • Patron : Jonas Gossa • Fullstack • Ouvert 24h/24</small></div><button class="btn btn-blue" onclick="publier()">+ Publier</button> <button class="btn btn-turq" onclick="commander()">🚖 Commander</button> <button class="btn btn-grey">👍 J'aime</button></div>
-
-<!-- ✅ 4 PILOTES EN HAUT, COMME FACEBOOK PRO -->
+<!-- ✅ LES 4 PILOTES EN HAUT - 1 SEUL CODE -->
 <div class="tabs">
-  <button class="active" onclick="showPanel('accueil');this.classList.add('active')">🏠 Accueil Chef</button>
-  <button class="pilote" onclick="window.location.href='Clients-taxi.html'">🧑 Pilote Clients</button>
-  <button class="pilote" onclick="window.location.href='Chaufs-Zems-taxi.html'">🛵 Pilote Chauffeurs / Zems</button>
-  <button class="pilote" onclick="window.location.href='Marchands-Autres-taxi.html'">🛍️ Pilote Marchands et Autre</button>
-  <button class="pilote" onclick="window.location.href='Gestionnaire-taxi.html'">⚙️ Pilote Gestionnaires</button>
+<button class="home" id="tab-chef" onclick="showPilote('chef')">🏠 Chef Fullstack</button>
+<button id="tab-clients" onclick="showPilote('clients')">🧑 Pilote Clients</button>
+<button id="tab-chauffeurs" onclick="showPilote('chauffeurs')">🛵 Pilote Chauffeurs / Zems</button>
+<button id="tab-marchands" onclick="showPilote('marchands')">🛍️ Pilote Marchands et Autre</button>
+<button id="tab-gestion" onclick="showPilote('gestion')">⚙️ Pilote Gestionnaires</button>
 </div>
 
 <div class="layout">
-<div class="left">
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="showPanel('accueil')"><span style="font-size:22px">👤</span> Jonas Gossa<br><small style="color:#65676B">Patron - Fullstack</small></button>
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="showPanel('images')">📸 Commander Images</button>
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="showPanel('textes')">✍️ Commander Textes / Prix</button>
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="showPanel('videos')">🎥 Commander Vidéos</button>
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="showPanel('fichiers')">📁 Commander Fichiers</button>
-<hr style="margin:10px 0;border:none;border-top:1px solid #ddd">
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:#E7F3FF;font-weight:700;text-align:left;cursor:pointer;border-radius:10px" onclick="window.location.href='Clients-taxi.html'">🧑 Pilote Clients →</button>
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="window.location.href='Chaufs-Zems-taxi.html'">🛵 Pilote Chauffeurs / Zems →</button>
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="window.location.href='Marchands-Autres-taxi.html'">🛍️ Pilote Marchands et Autre →</button>
-<button style="display:flex;gap:12px;width:100%;padding:9px;border:none;background:transparent;font-weight:700;text-align:left;cursor:pointer" onclick="window.location.href='Gestionnaire-taxi.html'">⚙️ Pilote Gestionnaires →</button>
-<div class="card"><b>🔥 Fullstack = Chef</b><p style="font-size:13px;color:#65676B;line-height:1.5;margin-top:6px">Tu changes ici une fois, les 4 autres sites obéissent : images, textes, prix, vidéos, fichiers.</p><div class="prixbox" style="margin-top:10px">4 / 4 sites commandés</div><div class="kpi"><div>Courses<br><b>128</b></div><div>En ligne<br><b>42</b></div><div>Clients<br><b>1 240</b></div><div>Note<br><b>⭐ 4.9</b></div></div></div>
+
+<!-- ================= CHEF / FULLSTACK ================= -->
+<div id="pilote-chef">
+<div class="card"><b>🔥 Fullstack = Chef</b><p style="font-size:14px;color:#65676B;margin-top:6px;line-height:1.5">Tu changes ici une fois, les 4 Pilotes obéissent : images, textes, prix, vidéos, fichiers.</p><div class="kpi"><div>Courses<br><b>128</b></div><div>En ligne<br><b>42</b></div><div>Clients<br><b>1 240</b></div><div>Marchands<br><b>86</b></div></div></div>
+<div class="card"><div style="display:flex;gap:10px"><input id="newPostText" placeholder="Quoi de neuf, Jonas ? Commande pour tous les Pilotes..."></div><button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="publier()">Publier sur tous les Pilotes →</button><p id="publishMsg" style="text-align:center;color:#00C2A8;font-weight:800;font-size:13px;margin-top:6px"></p></div>
+<div class="card"><b>📸 COMMANDER LES IMAGES - Chef</b><label>Image 1 - Accueil</label><input value="https://images.unsplash.com/photo-1502920514313-52581002a659?w=900&q=80"><label>Image 2 - Zem</label><input value="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80"><button class="btn btn-black" style="width:100%" onclick="alert('✅ Images enregistrées pour les 4 Pilotes !')">💾 Enregistrer Images</button></div>
+<div class="card"><b>✍️ COMMANDER TEXTES & PRIX</b><label>Prix Zem</label><input type="number" value="500"><label>Prix Tricycle</label><input type="number" value="1000"><label>Prix Taxi</label><input type="number" value="2000"><button class="btn btn-black" style="width:100%" onclick="alert('✅ Textes & Prix enregistrés !')">💾 Enregistrer Textes & Prix</button></div>
+<div class="card"><b>🎥 COMMANDER VIDÉOS</b><input placeholder="Lien YouTube 1 - https://youtube.com/watch?v=..."><input placeholder="Lien YouTube 2"><button class="btn btn-black" style="width:100%" onclick="alert('✅ Vidéos enregistrées !')">💾 Enregistrer Vidéos</button></div>
+<div class="card"><b>📁 COMMANDER FICHIERS</b><input placeholder="Ex: Koffi - Zem - Godomey - 96 00 00 00"><button class="btn btn-turq" style="width:100%" onclick="alert('Chauffeur ajouté !')">+ Ajouter Chauffeur</button><input placeholder="Ex: Mama Poulet - Godomey" style="margin-top:8px"><button class="btn btn-turq" style="width:100%" onclick="alert('Marchand ajouté !')">+ Ajouter Marchand</button></div>
+<div class="card"><div class="story-row"><div class="story"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80"><span>Koffi - Zem</span></div><div class="story"><img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&q=80"><span>Tricycle</span></div><div class="story"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80"><span>Restauration</span></div></div></div>
 </div>
 
-<div class="center">
-<div class="card" style="padding:10px"><div class="story-row">
-<div class="story" onclick="document.getElementById('fileInput').click()"><img src="https://images.unsplash.com/photo-1502920514313-52581002a659?w=600&q=80"><div class="plus">+</div><span>Créer une story</span></div>
-<div class="story"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80"><span>Koffi - Zem Godomey</span></div>
-<div class="story"><img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&q=80"><span>Tricycle Famille</span></div>
-<div class="story"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80"><span>Restauration</span></div>
-<div class="story"><img src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?w=600&q=80"><span>Livraison Gaz</span></div>
-</div></div>
-
-<div class="card"><div class="post-head"><div class="avatar2">J</div><input id="newPostText" placeholder="Quoi de neuf, Jonas ? Commande pour tous les sites..."></div><hr style="margin:12px 0;border:none;border-top:1px solid #E2E8F0"><div style="display:flex;gap:8px"><input type="file" id="fileInput" accept="image/*,video/*" style="display:none" onchange="previewFile()"><button class="btn btn-grey" style="flex:1" onclick="document.getElementById('fileInput').click()">📸 Photo / Vidéo</button><button class="btn btn-grey" style="flex:1" onclick="showPanel('textes')">✍️ Texte / Prix</button></div><img id="previewImg" class="post-img hidden"><button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="publier()">Publier sur tous les sites →</button><p id="publishMsg" style="text-align:center;color:#00C2A8;font-weight:800;font-size:13px;margin-top:6px"></p></div>
-
-<div class="card" id="panel-images"><b>📸 COMMANDER LES IMAGES - Chef</b><label>Image 1 - Accueil</label><input id="img1" value="https://images.unsplash.com/photo-1502920514313-52581002a659?w=900&q=80"><label>Image 2 - Zem</label><input id="img2" value="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80"><label>Image 3 - Tricycle</label><input id="img3" value="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=900&q=80"><label>Image 4 - Livraison</label><input id="img4" value="https://images.unsplash.com/photo-1586880244406-556ebe35f282?w=900&q=80"><button class="btn btn-black" style="width:100%" onclick="saveImages()">💾 Enregistrer Images pour tous les sites</button></div>
-
-<div class="card hidden" id="panel-textes"><b>✍️ COMMANDER TEXTES & PRIX</b><label>Titre principal</label><input id="titrePrincipal" value="Mieux qu'un taxi — Super App tout-en-un au Bénin"><label>Prix Zem</label><input id="prixZem" type="number" value="500"><label>Prix Tricycle</label><input id="prixTricycle" type="number" value="1000"><label>Prix Taxi</label><input id="prixTaxi" type="number" value="2000"><label>Message WhatsApp</label><textarea rows="2">Bonjour JONAS TAXI, je veux une course.</textarea><button class="btn btn-black" style="width:100%" onclick="saveTextes()">💾 Enregistrer Textes & Prix</button><div class="prixbox" style="margin-top:10px">Zem <span id="prixAffiche">500 FCFA</span></div></div>
-
-<div class="card hidden" id="panel-videos"><b>🎥 COMMANDER VIDÉOS</b><p style="font-size:13px;color:#65676B">Colle ton lien YouTube pris avec ton Android.</p><label>Vidéo YouTube 1</label><input id="video1" placeholder="https://youtube.com/watch?v=..."><label>Vidéo YouTube 2</label><input id="video2" placeholder="https://youtube.com/watch?v=..."><button class="btn btn-black" style="width:100%" onclick="saveVideos()">💾 Enregistrer Vidéos</button><div id="videoPreview"></div></div>
-
-<div class="card hidden" id="panel-fichiers"><b>📁 COMMANDER FICHIERS</b><label>Ajouter Chauffeur</label><input id="newChauffeur" placeholder="Ex: Koffi - Zem - Godomey - 96 00 00 00"><button class="btn btn-turq" style="width:100%" onclick="addChauffeur()">+ Ajouter Chauffeur</button><label>Ajouter Marchand / Client</label><input id="newClient" placeholder="Ex: Mama Poulet - Godomey"><button class="btn btn-turq" style="width:100%" onclick="addClient()">+ Ajouter Marchand</button><div id="listeFichiers" style="margin-top:10px"></div><button class="btn btn-green" style="width:100%" onclick="exportFichiers()">📤 Exporter sur WhatsApp</button></div>
-
-<div id="feed">
-<div class="card post-item"><div class="post-head"><div class="avatar2">J</div><div><b>JONAS TAXI - Fullstack</b><br><small style="color:#65676B">Godomey • À l'instant • 🌍 Public</small></div><div style="margin-left:auto">⋯</div></div><p style="margin-top:10px;line-height:1.5">Mieux qu'un taxi — <b>Super App tout-en-un au Bénin</b><br>Godomey • Cotonou • Calavi • Ouidah • Porto-Novo<br>Prix fixe, pas de négociation.</p><img class="post-img" src="https://images.unsplash.com/photo-1502920514313-52581002a659?w=900&q=80"><div style="display:flex;justify-content:space-between;font-size:13px;color:#65676B;padding:8px 0">❤️ 128 J'aime • 42 commentaires</div><div class="actions"><button onclick="like(this)">👍 J'aime</button><button>💬 Commenter</button><button onclick="commander()">↗️ Partager / Commander</button></div></div>
-<div class="card post-item"><div class="post-head"><div class="avatar2" style="background:#25D366">K</div><div><b>Koffi - Zem Champion</b><br><small style="color:#65676B">Godomey • 1 h • 🌍</small></div></div><p style="margin-top:10px">Zem Moto - Rapide même aux heures de pointe. Godomey → Cotonou en 15 min. À partir de <b>500 FCFA</b>.</p><img class="post-img" src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80"><div class="actions"><button onclick="like(this)">👍 J'aime</button><button>💬 Commenter</button><button onclick="commander()">🚖 Commander Koffi</button></div></div>
+<!-- ================= 1 - PILOTE CLIENTS ================= -->
+<div id="pilote-clients" class="hidden">
+<div class="card"><b>ℹ️ À propos Clients</b><p style="font-size:14px;line-height:1.7;margin-top:6px">📍 Godomey, Face Marché de Godomey<br>📞 +229 00 00 00 00 • 💬 WhatsApp 24h/24<br>🕐 Ouvert 24h/24 • 💰 Zem 500F • Tricycle 1000F • Taxi 2000F</p></div>
+<div class="card"><b>⭐ Avis Clients - 4.9 / 5</b><p style="font-size:14px;margin-top:6px">⭐⭐⭐⭐⭐ <b>Aïcha - Calavi</b> “Rapide, prix fixe, chauffeur poli.”<br><br>⭐⭐⭐⭐⭐ <b>Jean - Cotonou</b> “Zem arrivé en 5 min. Top !”</p></div>
+<div class="card"><b>🎁 JonasWin Fidélité</b><p style="margin-top:6px">10 courses = 1 course gratuite. Points : <b>0 / 10</b></p></div>
+<div class="card"><b>🚖 Commander une course</b><label>Où êtes-vous ?</label><select id="depart"><option>Godomey</option><option>Cotonou Centre</option><option>Calavi</option><option>Akassato</option><option>Fidjrossè</option><option>Aéroport Cotonou</option></select><label>Où allez-vous ?</label><select id="arrivee"><option>Cotonou Centre</option><option>Godomey</option><option>Calavi</option><option>Akassato</option></select><label>Véhicule</label><select id="type"><option value="500">Zem - 500 FCFA</option><option value="1000">Tricycle - 1000 FCFA</option><option value="2000">Taxi Voiture - 2000 FCFA</option></select><div class="prixbox">Prix : <span id="prix">2000 FCFA</span></div><button class="btn btn-turq" style="width:100%;margin-top:8px" onclick="commander()">Commander sur WhatsApp</button><button class="btn" style="width:100%;background:#FEF2F2;color:#DC2626;margin-top:8px" onclick="alert('SOS JONAS TAXI : Support prévenu')">🆘 BOUTON SOS - URGENCE</button></div>
+<div class="card"><b>🛵 Zem • 🛺 Tricycle • 🚕 Taxi • 🍔 Livraison • 🔥 Gaz • 📦 Coursier</b><p style="font-size:14px;color:#65676B;margin-top:6px">Tout dans une seule App.</p><img class="post-img" src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80"><div class="actions"><button>👍 J'aime</button><button>💬 Commenter</button><button onclick="commander()">↗️ Commander</button></div></div>
 </div>
 
-<div class="card"><b>🚖 Commander une course - Rapide</b><label>Où êtes-vous ?</label><select id="depart"><option>Godomey</option><option>Cotonou Centre</option><option>Calavi</option><option>Akassato</option><option>Fidjrossè</option><option>Aéroport Cotonou</option></select><label>Où allez-vous ?</label><select id="arrivee"><option>Cotonou Centre</option><option>Godomey</option><option>Calavi</option><option>Akassato</option></select><label>Véhicule</label><select id="type"><option value="500">Zem - 500 FCFA</option><option value="1000">Tricycle - 1000 FCFA</option><option value="2000">Taxi Voiture - 2000 FCFA</option></select><div class="prixbox">Prix : <span id="prix">2000 FCFA</span></div><button class="btn btn-turq" style="width:100%;margin-top:8px" onclick="commander()">Commander sur WhatsApp</button></div>
+<!-- ================= 2 - PILOTE CHAUFFEURS / ZEMS ================= -->
+<div id="pilote-chauffeurs" class="hidden">
+<div class="card"><b>💰 Mes Gains - Semaine</b><div class="gain" style="margin-top:8px">Courses : <b>18</b><br>Gains : <span>45 000 FCFA</span><br><small>Bonus JonasWin : +5 000 FCFA</small></div><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="alert('Demande de paiement envoyée')">💸 Demander Paiement</button></div>
+<div class="card"><b>🔔 Nouvelle course disponible !</b><p style="margin-top:8px;line-height:1.6">📍 Godomey → Cotonou Centre<br>🚖 Zem • Prix : <b>2000 FCFA</b> • Client à 2 min</p><button class="btn btn-green" style="width:100%" onclick="alert('Course acceptée ! Appelle le client.')">✅ Accepter la course</button></div>
+<div class="card"><b>📋 Devenir Chauffeur / Zem</b><p style="font-size:14px;line-height:1.7;margin-top:6px">✅ Carte d'identité • ✅ Permis / Carte Zem<br>✅ Photo véhicule • ✅ Numéro MoMo</p><button class="btn btn-blue" style="width:100%" onclick="window.open('https://wa.me/22900000000?text='+encodeURIComponent('Bonjour, je veux devenir Chauffeur / Zem JONAS TAXI'),'_blank')">S'inscrire sur WhatsApp</button></div>
+<div class="card"><b>🏆 Champion : Koffi</b><p style="margin-top:6px">38 courses • 92 000 FCFA • ⭐ 5.0<br>“Avec JONAS TAXI, je gagne chaque jour.”</p></div>
+<div class="card"><b>🟢 En ligne - 42</b><p style="font-size:14px;line-height:1.8">🟢 Koffi - Zem - Godomey<br>🟢 Aïcha - Tricycle - Calavi<br>🟢 Jean - Taxi - Cotonou</p></div>
+<div class="card"><b>📏 Règles</b><p style="font-size:14px;line-height:1.7">1. Respecte les clients<br>2. Prix fixe, pas de négociation<br>3. Casque + véhicule propre<br>4. SOS = aide immédiate</p></div>
 </div>
 
-<div class="right">
-<div class="card"><b>📊 Statistiques</b><p style="font-size:14px;line-height:1.8;margin-top:8px">Courses : <b>128</b><br>Chauffeurs en ligne : <b>42</b><br>Clients : <b>1 240</b><br>Note : ⭐ 4.9 / 5</p><button class="btn btn-blue" onclick="window.location.href='Gestionnaire-taxi.html'">Voir Dashboard →</button></div>
-<div class="card"><b>🟢 Contacts - Chauffeurs en ligne</b><div id="chauffeursList"><div class="contact"><div style="position:relative"><div class="avatar2" style="width:38px;height:38px">K</div><div class="dot"></div></div><span>Koffi - Zem - Godomey</span></div><div class="contact"><div style="position:relative"><div class="avatar2" style="width:38px;height:38px;background:#FF6B00">A</div><div class="dot"></div></div><span>Aïcha - Tricycle - Calavi</span></div><div class="contact"><div style="position:relative"><div class="avatar2" style="width:38px;height:38px;background:#1877F2">J</div><div class="dot"></div></div><span>Jean - Taxi - Cotonou</span></div></div></div>
-<div class="card"><b>🇧🇯 Villes</b><p style="margin-top:8px">Godomey • Cotonou • Calavi • Ouidah • Porto-Novo</p></div>
-<div class="card"><b>⚙️ Pilotes rapides</b><button class="btn btn-grey" onclick="window.location.href='Clients-taxi.html'">🧑 Pilote Clients</button><button class="btn btn-grey" onclick="window.location.href='Chaufs-Zems-taxi.html'">🛵 Pilote Chauffeurs</button><button class="btn btn-grey" onclick="window.location.href='Marchands-Autres-taxi.html'">🛍️ Pilote Marchands</button><button class="btn btn-grey" onclick="window.location.href='Gestionnaire-taxi.html'">⚙️ Pilote Gestionnaires</button></div>
+<!-- ================= 3 - PILOTE MARCHANDS ================= -->
+<div id="pilote-marchands" class="hidden">
+<div class="card"><b>➕ Ajouter ma boutique</b><input placeholder="Nom boutique - Ex: Mama Poulet"><input placeholder="Quartier - Ex: Godomey"><select><option>Restauration</option><option>Épicerie</option><option>Pharmacie</option><option>Gaz</option><option>Autre</option></select><button class="btn btn-turq" style="width:100%" onclick="alert('Boutique envoyée ! Validation en 24h.')">✅ Envoyer ma boutique</button></div>
+<div class="card"><b>📦 Mes Commandes</b><p style="font-size:14px;line-height:1.8;margin-top:6px">🟢 En cours : <b>3</b><br>✅ Livrées aujourd'hui : <b>12</b><br>💰 Ventes aujourd'hui : <b>68 500 FCFA</b></p></div>
+<div class="card"><b>🔥 Boutiques populaires</b>
+<div class="shop"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80"><div style="flex:1"><b>Mama Poulet - Godomey</b><br><small>⭐ 4.9 • 30 min • Poulet braisé 2500F</small></div><button class="btn btn-blue">Commander</button></div>
+<div class="shop"><img src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?w=300&q=80"><div style="flex:1"><b>Gaz Express - Cotonou</b><br><small>⭐ 4.8 • 30 min • Bouteille 6500F</small></div><button class="btn btn-blue">Commander</button></div>
+<div class="shop"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=300&q=80"><div style="flex:1"><b>Pharmacie Godomey</b><br><small>⭐ 5.0 • 20 min • Médicaments</small></div><button class="btn btn-blue">Commander</button></div>
 </div>
+<div class="card"><b>🛒 Commander chez un marchand</b><input placeholder="Que veux-tu ? Ex: Poulet + Attiéké"><button class="btn btn-turq" style="width:100%" onclick="window.open('https://wa.me/22900000000?text='+encodeURIComponent('Bonjour, je veux commander chez un marchand JONAS TAXI'),'_blank')">Commander sur WhatsApp</button></div>
+<div class="card"><b>🚚 Livraison</b><p style="font-size:14px;margin-top:6px">Zem JONAS TAXI récupère chez toi et livre en 30 min. Commission : <b>10%</b></p></div>
 </div>
-<div style="background:#0B1D3A;color:#fff;text-align:center;padding:16px;font-size:13px">© JONAS TAXI 2026 • Fullstack Facebook Pro - Tous les sites obéissent au Fullstack • Godomey, Bénin</div>
 
+<!-- ================= 4 - PILOTE GESTIONNAIRES ================= -->
+<div id="pilote-gestion" class="hidden">
+<div class="card"><b>📊 Dashboard Gestionnaire</b><p style="margin-top:6px">💰 Revenus du jour : <b>256 000 FCFA</b> • 🟢 42 chauffeurs en ligne • 🔔 3 alertes</p><div class="kpi"><div>Courses<br><b>128</b></div><div>Chauffeurs<br><b>42 / 65</b></div><div>Clients<br><b>1 240</b></div><div>Marchands<br><b>86</b></div></div></div>
+<div class="card"><b>📋 Contrôle en direct</b><table><tr><th>Chauffeur</th><th>Zone</th><th>Statut</th></tr><tr><td>Koffi - Zem</td><td>Godomey</td><td>🟢 En course</td></tr><tr><td>Aïcha - Tricycle</td><td>Calavi</td><td>🟢 Libre</td></tr><tr><td>Jean - Taxi</td><td>Cotonou</td><td>🟡 Pause</td></tr></table><button class="btn btn-blue" onclick="alert('Message envoyé aux chauffeurs')">📩 Envoyer message à tous</button></div>
+<div class="card"><b>🚨 Alertes / SOS</b><p style="font-size:14px;line-height:1.8;margin-top:6px">🔴 SOS - Client à Fidjrossè - <button class="btn btn-black" style="width:auto;padding:6px 12px" onclick="alert('SOS traité')">Traiter SOS</button><br>🟡 Plainte - Retard livraison Gaz<br>🟢 Nouveau marchand : Mama Poulet - <button class="btn btn-green" style="width:auto;padding:6px 12px" onclick="alert('Marchand validé !')">Valider</button></p></div>
+<div class="card"><b>➕ Ajouter / Gérer</b><input placeholder="Nom chauffeur / marchand / gestionnaire"><select><option>Chauffeur / Zem</option><option>Marchand</option><option>Gestionnaire</option><option>Client VIP</option></select><button class="btn btn-turq" onclick="alert('Ajouté avec succès !')">+ Ajouter</button><button class="btn btn-blue" onclick="alert('Rapport exporté')">📤 Exporter rapport du jour</button><button class="btn btn-green" onclick="window.open('https://wa.me/22900000000?text='+encodeURIComponent('Rapport JONAS TAXI : 128 courses, 256000 FCFA'),'_blank')">📲 Envoyer rapport WhatsApp</button></div>
+<div class="card"><b>⚙️ Paramètres</b><p style="font-size:14px;line-height:1.8">Prix Zem : <b>500F</b> • Tricycle : <b>1000F</b> • Taxi : <b>2000F</b><br>Commission : <b>10%</b> • Bonus JonasWin : <b>Actif</b></p></div>
+</div>
+
+</div>
+<div style="background:#0B1D3A;color:#fff;text-align:center;padding:16px;font-size:13px">© JONAS TAXI 2026 • Les 4 Pilotes en 1 Page • Godomey, Bénin</div>
+
+<!-- ✅ MENU DU BAS - 4 PILOTES EN 1 CODE -->
 <div class="bottom-nav">
-  <button class="active" onclick="window.location.href='Clients-taxi.html'"><span>🧑</span>Pilote Clients</button>
-  <button onclick="window.location.href='Chaufs-Zems-taxi.html'"><span>🛵</span>Pilote Chauffeurs / Zems</button>
-  <button onclick="window.location.href='Marchands-Autres-taxi.html'"><span>🛍️</span>Pilote Marchands et Autre</button>
-  <button onclick="window.location.href='Gestionnaire-taxi.html'"><span>⚙️</span>Pilote Gestionnaires</button>
+<button id="nav-chef" class="active" onclick="showPilote('chef')"><span>🏠</span>Chef</button>
+<button id="nav-clients" onclick="showPilote('clients')"><span>🧑</span>Pilote Clients</button>
+<button id="nav-chauffeurs" onclick="showPilote('chauffeurs')"><span>🛵</span>Pilote Chauffeurs / Zems</button>
+<button id="nav-marchands" onclick="showPilote('marchands')"><span>🛍️</span>Pilote Marchands et Autre</button>
+<button id="nav-gestion" onclick="showPilote('gestion')"><span>⚙️</span>Pilote Gestionnaires</button>
 </div>
 
 <script>
-function showPanel(n){['images','textes','videos','fichiers'].forEach(id=>document.getElementById('panel-'+id).classList.add('hidden'));if(n==='accueil'){document.getElementById('panel-images').classList.remove('hidden');}else{document.getElementById('panel-'+n).classList.remove('hidden');document.getElementById('panel-'+n).scrollIntoView({behavior:'smooth'});}}
-function previewFile(){const f=document.getElementById('fileInput').files[0];if(!f)return;const u=URL.createObjectURL(f);const im=document.getElementById('previewImg');im.src=u;im.classList.remove('hidden');}
-function publier(){const t=document.getElementById('newPostText').value||'Nouvelle publication JONAS TAXI';const im=document.getElementById('previewImg').src;const feed=document.getElementById('feed');const d=document.createElement('div');d.className='card post-item';d.innerHTML=`<div class="post-head"><div class="avatar2">J</div><div><b>JONAS TAXI - Fullstack</b><br><small style="color:#65676B">Godomey • À l'instant • 🌍 Tous les sites</small></div></div><p style="margin-top:10px">${t}</p>${im?`<img class="post-img" src="${im}">`:''}<div class="actions"><button onclick="like(this)">👍 J'aime</button><button>💬 Commenter</button><button onclick="commander()">↗️ Commander</button></div>`;feed.prepend(d);localStorage.setItem('jonas_dernier_post',t);localStorage.setItem('jonas_dernier_image',im);document.getElementById('publishMsg').innerText='✅ Publié ! Tous les sites vont lire ce post.';document.getElementById('newPostText').value='';}
-function saveImages(){localStorage.setItem('jonas_images',JSON.stringify({img1:document.getElementById('img1').value,img2:document.getElementById('img2').value,img3:document.getElementById('img3').value,img4:document.getElementById('img4').value}));alert('✅ Images enregistrées pour tous les sites !');}
-function saveTextes(){localStorage.setItem('jonas_textes',JSON.stringify({titre:document.getElementById('titrePrincipal').value,prixZem:document.getElementById('prixZem').value,prixTricycle:document.getElementById('prixTricycle').value,prixTaxi:document.getElementById('prixTaxi').value}));document.getElementById('prixAffiche').innerText=document.getElementById('prixZem').value+' FCFA';alert('✅ Textes & Prix enregistrés !');}
-function saveVideos(){const v1=document.getElementById('video1').value;const v2=document.getElementById('video2').value;localStorage.setItem('jonas_videos',JSON.stringify({v1,v2}));document.getElementById('videoPreview').innerHTML=`<p style="font-size:13px">Vidéo 1 : ${v1}<br>Vidéo 2 : ${v2}</p>`;alert('✅ Vidéos enregistrées !');}
-function addChauffeur(){const v=document.getElementById('newChauffeur').value;if(!v)return;document.getElementById('chauffeursList').innerHTML+=`<div class="contact"><div class="avatar2" style="width:38px;height:38px">•</div><span>${v}</span></div>`;document.getElementById('listeFichiers').innerHTML+=`<p>🚖 ${v}</p>`;document.getElementById('newChauffeur').value='';}
-function addClient(){const v=document.getElementById('newClient').value;if(!v)return;document.getElementById('listeFichiers').innerHTML+=`<p>🛍️ ${v}</p>`;document.getElementById('newClient').value='';}
-function exportFichiers(){window.open(`https://wa.me/22900000000?text=${encodeURIComponent('Liste JONAS TAXI Fullstack:\n'+document.getElementById('listeFichiers').innerText)}`,'_blank');}
-function like(b){b.innerText='❤️ J\'aime • 1';b.style.color='#1877F2';}
-function filtrer(){const q=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.post-item').forEach(p=>{p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';});}
-function calculer(){const base=parseInt(document.getElementById('type').value);const d=document.getElementById('depart').value;const a=document.getElementById('arrivee').value;let p=base+(d===a?0:1000);if((d==='Godomey'&&a==='Cotonou Centre')||(d==='Cotonou Centre'&&a==='Godomey'))p=base+1500;document.getElementById('prix').innerText=p+' FCFA';}
+const infos={
+chef:{t:'JONAS TAXI - Fullstack Chef',s:'🚖 Super App • Godomey • Cotonou • Calavi • 1 240 abonnés • ⭐ 4.9',d:'Page • Patron : Jonas Gossa • Tu commandes, les 4 sites obéissent',a:'J'},
+clients:{t:'JONAS TAXI - Pilote Clients',s:'🧑 Page Clients • 1 240 abonnés • ⭐ 4.9 • Prix fixe',d:'Page • Service transport • Zem 500F • Tricycle 1000F • Taxi 2000F',a:'🧑'},
+chauffeurs:{t:'JONAS TAXI - Pilote Chauffeurs / Zems',s:'🛵 Groupe Privé • 42 en ligne • Gagne chaque jour',d:'Groupe • Paiement chaque semaine • Bonus JonasWin',a:'🛵'},
+marchands:{t:'JONAS TAXI - Pilote Marchands et Autre',s:'🛍️ Marketplace • 86 boutiques • Livraison 30 min',d:'Page • Vends plus • Livraison par nos Zems',a:'🛍️'},
+gestion:{t:'JONAS TAXI - Pilote Gestionnaires',s:'⚙️ Dashboard • 128 courses aujourd\'hui • 256 000 FCFA',d:'Dashboard • Contrôle en direct • SOS • Validation',a:'⚙️'}
+};
+function showPilote(n){
+['chef','clients','chauffeurs','marchands','gestion'].forEach(k=>{
+document.getElementById('pilote-'+k).classList.add('hidden');
+document.getElementById('tab-'+k).classList.remove('active');
+document.getElementById('nav-'+k).classList.remove('active');
+});
+document.getElementById('pilote-'+n).classList.remove('hidden');
+document.getElementById('tab-'+n).classList.add('active');
+document.getElementById('nav-'+n).classList.add('active');
+document.getElementById('coverTitle').innerText=infos[n].t;
+document.getElementById('coverSub').innerText=infos[n].s;
+document.getElementById('profileName').innerText=infos[n].t;
+document.getElementById('profileDesc').innerText=infos[n].d;
+document.getElementById('profileAvatar').innerText=infos[n].a;
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function publier(){const t=document.getElementById('newPostText').value||'Nouvelle publication JONAS TAXI';document.getElementById('publishMsg').innerText='✅ Publié sur les 4 Pilotes : '+t;}
+function calculer(){const b=parseInt(document.getElementById('type').value),d=document.getElementById('depart').value,a=document.getElementById('arrivee').value;let p=b+(d===a?0:1000);if((d==='Godomey'&&a==='Cotonou Centre')||(d==='Cotonou Centre'&&a==='Godomey'))p=b+1500;document.getElementById('prix').innerText=p+' FCFA';}
 document.getElementById('depart').addEventListener('change',calculer);document.getElementById('arrivee').addEventListener('change',calculer);document.getElementById('type').addEventListener('change',calculer);
-function commander(){const d=document.getElementById('depart').value;const a=document.getElementById('arrivee').value;const t=document.getElementById('type').options[document.getElementById('type').selectedIndex].text;const p=document.getElementById('prix').innerText;window.open(`https://wa.me/22900000000?text=${encodeURIComponent('Bonjour JONAS TAXI, je veux une course.\nDe: '+d+'\nA: '+a+'\nVehicule: '+t+'\nPrix: '+p)}`,'_blank');}
+function commander(){const d=document.getElementById('depart').value,a=document.getElementById('arrivee').value,t=document.getElementById('type').options[document.getElementById('type').selectedIndex].text,p=document.getElementById('prix').innerText;window.open('https://wa.me/22900000000?text='+encodeURIComponent('Bonjour JONAS TAXI, je veux une course.\nDe: '+d+'\nA: '+a+'\nVehicule: '+t+'\nPrix: '+p),'_blank');}
 calculer();
 </script>
 </body>
